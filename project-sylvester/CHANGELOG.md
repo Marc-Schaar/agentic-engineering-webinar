@@ -25,3 +25,7 @@
 - Bei reduzierter Bewegung entfallen Partikel und Puls-Animationen, der Fortschritt bleibt farblich sichtbar
 - Schlägt das Speichern nach dem Schließen eines Rätsels fehl, meldet die Seite den Fehler sichtbar und setzt die Stufe zurück, statt Fortschritt vorzutäuschen
 - Im Speedclick landet der Tastaturfokus direkt auf dem ersten Funken statt auf dem Schalter „Ohne Zeitdruck"
+- Epic 6: Zwei Schwierigkeitsmodi „Standard" und „Experte" mit je eigenem Fortschritt; Umschalter im Header, Wahl wird pro Profil gemerkt
+- Jede Stufe hat jetzt vier Varianten (zwei Standard, zwei Experte), die pro Durchlauf zufällig gezogen werden — mehr Abwechslung beim Wiederspielen
+- Profilkarten zeigen beide Fortschritte; Reset und „Nochmal spielen" betreffen nur den aktiven Modus
+- Bestehende Profile mit bisherigem Fortschritt erscheinen automatisch im Standard-Modus, ohne Datenverlust
