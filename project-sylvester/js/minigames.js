@@ -160,6 +160,7 @@ const Minigames = (() => {
     let tickStart = 0;
     let tickHandle = null;
     let finished = false;
+    let timedOut = false;
 
     function formatSeconds(ms) {
       return (Math.max(0, ms) / 1000).toFixed(1).replace(".", ",") + " s";
@@ -168,9 +169,13 @@ const Minigames = (() => {
     function paintTimer() {
       if (relaxed.checked) {
         timer.textContent = "Ohne Zeitdruck";
-        return;
+      } else if (timedOut) {
+        timer.textContent = "Zeit abgelaufen";
+      } else if (!attemptStarted) {
+        timer.textContent = "Zeitlimit: " + formatSeconds(remainingMs);
+      } else {
+        timer.textContent = "Zeit: " + formatSeconds(remainingMs);
       }
-      timer.textContent = "Zeit: " + formatSeconds(remainingMs);
     }
 
     function setStatus(message) {
@@ -207,6 +212,7 @@ const Minigames = (() => {
         finished = false;
         nextIndex = 0;
         attemptStarted = false;
+        timedOut = false;
         remainingMs = limitMs;
         relaxed.checked = false;
         setStatus("");
@@ -235,6 +241,7 @@ const Minigames = (() => {
 
       if (remainingMs <= 0) {
         remainingMs = 0;
+        timedOut = true;
         paintTimer();
         fail("Blindgänger — die Zeit ist abgelaufen.");
         return;

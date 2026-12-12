@@ -1,6 +1,6 @@
 # Silvester-Feuerwerksbatterie
 
-Ein Browser-Quiz in Form einer Feuerwerksbatterie: 12 Stufen, die Lunte für Lunte gezündet werden. Jede richtige Antwort lässt den Funken zur nächsten Stufe springen, falsche Antworten erzeugen einen Blindgänger.
+Ein Browser-Quiz in Form einer Feuerwerksbatterie: 12 Stufen, die Lunte für Lunte gezündet werden. Jede richtige Antwort lässt den Funken zur nächsten Stufe springen, falsche Antworten erzeugen einen Blindgänger. Mehrere Profile spielen nacheinander auf einem Gerät — jedes mit eigenem Fortschritt.
 
 ## Starten
 
@@ -9,7 +9,15 @@ npm install                                  # einmalig im Repo-Root
 npx json-server project-sylvester/backend/db.json
 ```
 
-Danach `project-sylvester/index.html` im Browser öffnen. Der Datenserver muss während des Spielens laufen; ohne ihn zeigt das Spiel eine Fehlermeldung mit Retry-Button.
+Danach `project-sylvester/index.html` im Browser öffnen. Der Datenserver muss während des Spielens laufen; ohne ihn zeigt das Spiel eine Fehlermeldung mit Retry-Button. Beim ersten Start legt ihr ein Profil an (Name + Emoji); Stufen und Profile liegen beide in `backend/db.json`.
+
+## Profile & Familienmodus
+
+- Vor der Batterie erscheint die Profil-Auswahl; jedes Profil hat einen Namen (2–12 Zeichen), ein Emoji und einen eigenen Fortschritt.
+- Der Fortschritt wird pro gelöster Stufe als `solvedStages[]` im Profil in `backend/db.json` gespeichert (`PATCH`). Nur die ID des aktiven Profils liegt in `localStorage`.
+- „Profil wechseln" im Header führt zurück zur Auswahl; das aktive Profil bleibt nach einem Reload erhalten.
+- Profile lassen sich auf der Auswahl-Seite löschen (mit Bestätigung). „Fortschritt zurücksetzen" betrifft nur das aktive Profil.
+- Familienmodus heißt: nacheinander auf einem Gerät — kein Multiplayer und keine Synchronisation zwischen Geräten.
 
 ## Spielprinzip
 
@@ -22,7 +30,7 @@ Danach `project-sylvester/index.html` im Browser öffnen. Der Datenserver muss w
 - **Falsch:** „Blindgänger — versuch's noch mal!", die Stufe bleibt bereit.
 - Gezündete Stufen bleiben anklickbar und zeigen ihre Belohnung erneut.
 - Nach der letzten Stufe startet das **Mitternachts-Finale**: ein dreiphasiges Feuerwerk mit Gruß, standardmäßig ohne Ton (umschaltbar). `prefers-reduced-motion` ersetzt die Animation durch eine ruhige, statische Szene.
-- Fortschritt überlebt einen Reload (`localStorage`); „Fortschritt zurücksetzen" verriegelt alles wieder. Der komplette Durchlauf lässt sich über „Nochmal spielen" im Finale neu starten.
+- Fortschritt überlebt einen Reload, weil er im Profil in `backend/db.json` liegt; „Fortschritt zurücksetzen" verriegelt alle Stufen des aktiven Profils wieder. Der komplette Durchlauf lässt sich über „Nochmal spielen" im Finale neu starten.
 
 ## Datums-Logik
 
@@ -38,16 +46,17 @@ project-sylvester/
 ├── index.html
 ├── styles.css
 ├── js/
-│   ├── config.js      # API-URL, Storage-Keys, Toggles
+│   ├── config.js      # API-URL, Storage-Keys, Avatare, Toggles
 │   ├── schedule.js    # Datums-/Countdown-Logik
-│   ├── api.js         # Stufen von json-server laden
-│   ├── state.js       # Fortschritt, Freischalt-Logik, Persistenz
+│   ├── api.js         # Stufen und Profile von json-server laden/schreiben
+│   ├── state.js       # Fortschritt des aktiven Profils, Freischalt-Logik
 │   ├── render.js      # Batterie und Zustände rendern
 │   ├── minigames.js   # Texteingabe und Speedclick
 │   ├── quiz.js        # Dialog, Aufgaben-Dispatch, Belohnung
 │   ├── finale.js      # Mitternachts-Finale (Canvas, Sound, Reduced Motion)
-│   └── main.js        # Start, Reset, Fehler- und Storage-Handling
-├── backend/db.json    # 12 Stufen (7 mc, 3 text, 2 speedclick)
+│   ├── profile.js     # Profil-Auswahl, Anlegen und Löschen
+│   └── main.js        # Start, Profilwechsel, Reset, Fehlerbehandlung
+├── backend/db.json    # 12 Stufen (7 mc, 3 text, 2 speedclick) + Profile
 ├── docs/adr/          # Architektur-Entscheidungen
 ├── specs/             # gehärtete Grill-Specs
 └── CHANGELOG.md
@@ -59,7 +68,8 @@ project-sylvester/
 
 - `API_BASE` — Adresse des json-servers (Default `http://localhost:3000`).
 - `COUNTDOWN_ENABLED` — aktiviert die Datums-Logik (siehe oben).
-- `STORAGE_KEY` — Schlüssel für den lokalen Fortschritt.
+- `ACTIVE_PROFILE_KEY` — Schlüssel für die ID des aktiven Profils (der Fortschritt selbst liegt in der DB).
+- `AVATARS` — Auswahl der Emoji-Avatare für neue Profile.
 - `SOUND_KEY` — Schlüssel für die Ton-Präferenz des Finales (Default: aus).
 - `FINALE_DURATION_MS` — Dauer der Feuerwerks-Animation (Default `9000`).
 - `SPEEDCLICK_DEFAULT_LIMIT_MS` — Fallback-Zeitlimit, falls eine Stufe keins mitbringt.

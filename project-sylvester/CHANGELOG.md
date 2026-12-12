@@ -10,3 +10,6 @@
 - Mitternachts-Finale nach der letzten Stufe: dreiphasiges Feuerwerk mit Gruß, optionalem Ton (standardmäßig aus) und ruhiger Variante bei reduzierter Bewegung
 - Datums-Logik hinter `COUNTDOWN_ENABLED`: außerhalb von 31.12./1.1. ist die Batterie verriegelt und zeigt einen Hinweis
 - Fortschritt wird zwischen offenen Tabs abgeglichen; das Finale lässt sich über „Finale ansehen" erneut starten
+- Epic 3: Profil-Auswahl mit Emoji-Avatar und eigenem Fortschritt pro Profil; Profile lassen sich anlegen, wechseln und mit Bestätigung löschen
+- Fortschritt liegt jetzt in `backend/db.json` statt im Browser; ohne Datenserver erscheint die bekannte Fehlermeldung mit Retry, kein stiller Fallback
+- „Fortschritt zurücksetzen" und „Nochmal spielen" betreffen nur das aktive Profil

@@ -11,6 +11,7 @@ const Quiz = (() => {
 
   let currentStage = null;
   let justCompleted = false;
+  let saving = false;
 
   function resetFeedback() {
     feedback.textContent = "";
@@ -42,9 +43,20 @@ const Quiz = (() => {
     });
   }
 
-  function handleCorrect() {
-    if (!currentStage) return;
-    GameState.markSolved(currentStage.stage);
+  async function handleCorrect() {
+    if (!currentStage || saving) return;
+    saving = true;
+    try {
+      await GameState.markSolved(currentStage.stage);
+    } catch (error) {
+      setFeedback(
+        "Fortschritt konnte nicht gespeichert werden — läuft der Datenserver?",
+        "error"
+      );
+      saving = false;
+      return;
+    }
+
     justCompleted = GameState.isComplete();
     lockControls();
     setFeedback("Richtig!", "success");
@@ -52,6 +64,7 @@ const Quiz = (() => {
     reward.hidden = false;
     continueButton.textContent = continueLabel();
     continueButton.focus();
+    saving = false;
   }
 
   function handleWrong(message) {

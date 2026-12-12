@@ -263,12 +263,21 @@ const Finale = (() => {
     }
   }
 
-  function replay() {
+  async function replay() {
     const confirmed = window.confirm(
       "Nochmal spielen? Alle 12 Stufen werden wieder verriegelt."
     );
     if (!confirmed) return;
-    GameState.reset();
+
+    try {
+      await GameState.reset();
+    } catch (error) {
+      window.alert(
+        "Der Fortschritt konnte nicht zurückgesetzt werden — läuft der Datenserver?"
+      );
+      return;
+    }
+
     Render.renderAll();
     close();
   }

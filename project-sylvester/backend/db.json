@@ -166,5 +166,6 @@
       "id": "ydqRMxCz1iQ"
     }
   ],
+  "profiles": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

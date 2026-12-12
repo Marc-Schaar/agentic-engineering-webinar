@@ -1,6 +1,7 @@
-/* Holds the game state and persists solved stages in localStorage (Epic 1). */
+/* Holds the game state; progress lives per profile in the backend (Epic 3). */
 const GameState = (() => {
   let stages = [];
+  let profile = null;
   let solved = new Set();
 
   function setStages(nextStages) {
@@ -11,31 +12,25 @@ const GameState = (() => {
     return stages;
   }
 
-  function loadProgress() {
-    solved = new Set();
-    try {
-      const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return;
-      parsed
-        .filter((value) => Number.isInteger(value))
-        .filter((value) => stages.some((stage) => stage.stage === value))
-        .forEach((value) => solved.add(value));
-    } catch (error) {
-      solved = new Set();
-    }
+  function setProfile(nextProfile) {
+    profile = nextProfile;
+    solved = new Set(
+      Array.isArray(nextProfile.solvedStages) ? nextProfile.solvedStages : []
+    );
   }
 
-  function saveProgress() {
-    try {
-      localStorage.setItem(
-        CONFIG.STORAGE_KEY,
-        JSON.stringify(Array.from(solved).sort((a, b) => a - b))
-      );
-    } catch (error) {
-      /* Storage can be unavailable (private mode); the game still runs. */
-    }
+  function getProfile() {
+    return profile;
+  }
+
+  function solvedList() {
+    return Array.from(solved).sort((a, b) => a - b);
+  }
+
+  async function persistSolved() {
+    const solvedStages = solvedList();
+    await Api.updateProfile(profile.id, { solvedStages });
+    profile.solvedStages = solvedStages;
   }
 
   function isSolved(stageNumber) {
@@ -53,14 +48,31 @@ const GameState = (() => {
     return !isSolved(stageNumber) && isUnlocked(stageNumber);
   }
 
-  function markSolved(stageNumber) {
+  async function markSolved(stageNumber) {
+    if (!profile) {
+      throw new Error("Cannot save progress without an active profile");
+    }
+    if (solved.has(stageNumber)) return;
+
     solved.add(stageNumber);
-    saveProgress();
+    try {
+      await persistSolved();
+    } catch (error) {
+      solved.delete(stageNumber);
+      throw error;
+    }
   }
 
-  function reset() {
+  async function reset() {
+    if (!profile) return;
+    const previous = new Set(solved);
     solved = new Set();
-    saveProgress();
+    try {
+      await persistSolved();
+    } catch (error) {
+      solved = previous;
+      throw error;
+    }
   }
 
   function solvedCount() {
@@ -74,8 +86,8 @@ const GameState = (() => {
   return {
     setStages,
     getStages,
-    loadProgress,
-    saveProgress,
+    setProfile,
+    getProfile,
     isSolved,
     isUnlocked,
     isReady,

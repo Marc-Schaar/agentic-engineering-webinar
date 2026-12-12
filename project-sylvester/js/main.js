@@ -1,10 +1,16 @@
-/* Bootstraps the game and wires the global controls. */
+/* Bootstraps the game, profile selection and global controls. */
 const App = (() => {
   const loading = document.getElementById("loading");
   const error = document.getElementById("error");
   const scheduleNotice = document.getElementById("schedule-notice");
   const scheduleNoticeText = document.getElementById("schedule-notice-text");
   const batteryWrap = document.getElementById("battery-wrap");
+  const gameActions = document.getElementById("game-actions");
+  const profileBar = document.getElementById("profile-bar");
+  const profileChipAvatar = document.getElementById("profile-chip-avatar");
+  const profileChipName = document.getElementById("profile-chip-name");
+  const switchProfileButton = document.getElementById("switch-profile-button");
+  const saveError = document.getElementById("save-error");
   const resetButton = document.getElementById("reset-button");
   const retryButton = document.getElementById("retry-button");
   const finaleButton = document.getElementById("finale-button");
@@ -12,11 +18,53 @@ const App = (() => {
   const continueButton = document.getElementById("continue-button");
   const quizDialog = document.getElementById("quiz-dialog");
 
+  let profiles = [];
+  let activeId = null;
+
+  function readActiveId() {
+    try {
+      return localStorage.getItem(CONFIG.ACTIVE_PROFILE_KEY);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function storeActiveId(id) {
+    try {
+      if (id) localStorage.setItem(CONFIG.ACTIVE_PROFILE_KEY, id);
+      else localStorage.removeItem(CONFIG.ACTIVE_PROFILE_KEY);
+    } catch (error) {
+      /* Storage may be blocked; the app still works for this visit. */
+    }
+  }
+
+  function showSaveError(message) {
+    saveError.textContent = message;
+    saveError.hidden = false;
+  }
+
+  function clearSaveError() {
+    saveError.hidden = true;
+    saveError.textContent = "";
+  }
+
+  function hideGameChrome() {
+    gameActions.hidden = true;
+    profileBar.hidden = true;
+  }
+
+  function updateProfileChip(profile) {
+    profileChipAvatar.textContent = profile.avatar || "🎆";
+    profileChipName.textContent = profile.name;
+  }
+
   function showLoading() {
     loading.hidden = false;
     error.hidden = true;
     scheduleNotice.hidden = true;
     batteryWrap.hidden = true;
+    Profile.hide();
+    hideGameChrome();
   }
 
   function showBattery() {
@@ -34,30 +82,83 @@ const App = (() => {
     loading.hidden = true;
     scheduleNotice.hidden = true;
     batteryWrap.hidden = true;
+    Profile.hide();
+    hideGameChrome();
     error.hidden = false;
+  }
+
+  function showProfiles() {
+    loading.hidden = true;
+    error.hidden = true;
+    scheduleNotice.hidden = true;
+    batteryWrap.hidden = true;
+    hideGameChrome();
+    Profile.setProfiles(profiles);
+    Profile.setActive(activeId);
+    Profile.show();
+  }
+
+  function enterGame(profile) {
+    activeId = profile.id;
+    storeActiveId(profile.id);
+    GameState.setProfile(profile);
+    Profile.hide();
+    loading.hidden = true;
+    error.hidden = true;
+    hideGameChrome();
+    gameActions.hidden = false;
+    profileBar.hidden = false;
+    updateProfileChip(profile);
+    clearSaveError();
+    showBattery();
+    Render.renderAll();
+  }
+
+  function syncProfileList(profile) {
+    if (!profiles.some((entry) => entry.id === profile.id)) {
+      profiles.push(profile);
+    }
   }
 
   async function start() {
     showLoading();
     try {
-      const stages = await Api.fetchStages();
-      GameState.setStages(stages);
-      GameState.loadProgress();
-      showBattery();
-      Render.renderAll();
+      const results = await Promise.all([
+        Api.fetchStages(),
+        Api.fetchProfiles(),
+      ]);
+      GameState.setStages(results[0]);
+      profiles = results[1];
+      activeId = readActiveId();
+      const active = profiles.find((profile) => profile.id === activeId);
+      if (active) {
+        enterGame(active);
+      } else {
+        activeId = null;
+        storeActiveId(null);
+        showProfiles();
+      }
     } catch (requestError) {
       showError();
     }
   }
 
-  function resetProgress() {
+  async function resetProgress() {
+    if (!GameState.getProfile()) return;
     const confirmed = window.confirm(
-      "Fortschritt wirklich zurücksetzen? Alle gezündeten Stufen werden wieder verriegelt."
+      "Fortschritt wirklich zurücksetzen? Alle gezündeten Stufen dieses Profils werden wieder verriegelt."
     );
     if (!confirmed) return;
 
-    GameState.reset();
-    Render.renderAll();
+    try {
+      await GameState.reset();
+      clearSaveError();
+      Render.renderAll();
+    } catch (requestError) {
+      showSaveError(
+        "Fortschritt konnte nicht zurückgesetzt werden — läuft der Datenserver?"
+      );
+    }
   }
 
   function handleQuizClose() {
@@ -68,10 +169,20 @@ const App = (() => {
     }
   }
 
-  function handleStorage(event) {
-    if (event.key !== null && event.key !== CONFIG.STORAGE_KEY) return;
-    GameState.loadProgress();
-    Render.renderAll();
+  async function handleStorage(event) {
+    if (event.key !== CONFIG.ACTIVE_PROFILE_KEY) return;
+    try {
+      profiles = await Api.fetchProfiles();
+      const active = profiles.find((profile) => profile.id === readActiveId());
+      if (active) {
+        enterGame(active);
+      } else {
+        activeId = null;
+        showProfiles();
+      }
+    } catch (requestError) {
+      /* Keep the current view if the sync fails. */
+    }
   }
 
   function init() {
@@ -80,8 +191,24 @@ const App = (() => {
     closeQuizButton.addEventListener("click", Quiz.close);
     continueButton.addEventListener("click", Quiz.close);
     finaleButton.addEventListener("click", Finale.open);
+    switchProfileButton.addEventListener("click", showProfiles);
     quizDialog.addEventListener("close", handleQuizClose);
     window.addEventListener("storage", handleStorage);
+
+    Profile.init({
+      onEnter(profile) {
+        syncProfileList(profile);
+        enterGame(profile);
+      },
+      onDeleted(profile) {
+        profiles = profiles.filter((entry) => entry.id !== profile.id);
+        if (activeId === profile.id) {
+          activeId = null;
+          storeActiveId(null);
+          showProfiles();
+        }
+      },
+    });
 
     Finale.init();
     start();
