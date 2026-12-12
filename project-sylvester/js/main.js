@@ -88,7 +88,10 @@ const App = (() => {
     Mode.set(currentProfile.id, nextMode);
     if (quizDialog.open) Quiz.close();
     clearSaveError();
-    Render.renderAll();
+    // The switch lives in the header: keep it in view instead of jumping to
+    // the newly ready stage at the bottom of a fresh battery.
+    window.scrollTo({ top: 0, behavior: "auto" });
+    Render.renderAll({ scroll: false });
     paintModeSwitch();
   }
 

@@ -145,7 +145,8 @@ const Render = (() => {
     paintBackground(0, 0);
   }
 
-  function renderAll() {
+  function renderAll(options) {
+    const shouldScroll = !options || options.scroll !== false;
     const stages = GameState.getStages();
     const highestStage = stages.reduce(
       (highest, stage) => Math.max(highest, stage.stage),
@@ -167,7 +168,7 @@ const Render = (() => {
     finaleButton.hidden = !GameState.isComplete() || !Schedule.isPlayable();
 
     const readyStage = battery.querySelector(".stage--ready");
-    if (readyStage) {
+    if (readyStage && shouldScroll) {
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
