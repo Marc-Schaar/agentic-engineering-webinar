@@ -107,31 +107,30 @@
     },
     {
       "stage": 9,
-      "type": "mc",
-      "question": "Was bedeutet die Redewendung „zwischen den Jahren“?",
-      "options": [
-        "Die Zeit zwischen Weihnachten und Neujahr",
-        "Die Tage vor Heiligabend",
-        "Den ersten Montag im Januar",
-        "Die Nacht vom 30. auf den 31. Dezember"
+      "type": "memory",
+      "question": "Finde alle sechs Sylvester-Paare!",
+      "instruction": "Decke zwei Karten auf — gleiche Paare bleiben offen.",
+      "pairs": [
+        { "icon": "🎆", "label": "Feuerwerk" },
+        { "icon": "🚀", "label": "Rakete" },
+        { "icon": "🍀", "label": "Kleeblatt" },
+        { "icon": "🐷", "label": "Glücksschwein" },
+        { "icon": "🥂", "label": "Sektglas" },
+        { "icon": "⏰", "label": "Mitternachtsuhr" }
       ],
-      "correctIndex": 0,
-      "reward": "📅 Stufe 9 knackt die Zeit — Funke frei!",
+      "reward": "🧠 Alle Paare gefunden — Stufe 9 zündet!",
       "fuseLabel": "Lunte 9",
       "id": "u5GhjDiekBM"
     },
     {
       "stage": 10,
-      "type": "speedclick",
-      "question": "Die Feuerzangenbowle ist fast fertig — zünde sie schnell!",
-      "instruction": "Klicke der Reihe nach: Zuckerhut → Zimtstab → Glühwein.",
-      "sequence": [
-        { "icon": "🍬", "label": "Zuckerhut" },
-        { "icon": "🌿", "label": "Zimtstab" },
-        { "icon": "🍷", "label": "Glühwein" }
-      ],
-      "timeLimitMs": 12000,
-      "reward": "🔥 Zuckerhut in Flammen — Stufe 10 glüht!",
+      "type": "sequence",
+      "question": "Die Feuerzangenbowle ist fast fertig — zünde im richtigen Moment!",
+      "instruction": "Drücke „Zünden“, sobald der Funke die goldene Marke erreicht.",
+      "fuseDurationMs": 4000,
+      "targetAtMs": 3200,
+      "windowMs": 800,
+      "reward": "💥 Punktlandung — Stufe 10 brennt!",
       "fuseLabel": "Lunte 10",
       "id": "D70c2KRZB9w"
     },

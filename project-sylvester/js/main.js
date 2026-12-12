@@ -59,6 +59,7 @@ const App = (() => {
   }
 
   function showLoading() {
+    clearSaveError();
     loading.hidden = false;
     error.hidden = true;
     scheduleNotice.hidden = true;
@@ -79,6 +80,7 @@ const App = (() => {
   }
 
   function showError() {
+    clearSaveError();
     loading.hidden = true;
     scheduleNotice.hidden = true;
     batteryWrap.hidden = true;
@@ -88,6 +90,7 @@ const App = (() => {
   }
 
   function showProfiles() {
+    clearSaveError();
     loading.hidden = true;
     error.hidden = true;
     scheduleNotice.hidden = true;

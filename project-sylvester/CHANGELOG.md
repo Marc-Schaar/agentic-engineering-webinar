@@ -16,3 +16,6 @@
 - Epic 3: Profil-Auswahl mit Emoji-Avatar und eigenem Fortschritt pro Profil; Profile lassen sich anlegen, wechseln und mit Bestätigung löschen
 - Fortschritt liegt jetzt in `backend/db.json` statt im Browser; ohne Datenserver erscheint die bekannte Fehlermeldung mit Retry, kein stiller Fallback
 - „Fortschritt zurücksetzen" und „Nochmal spielen" betreffen nur das aktive Profil
+- Epic 4: Memory-Stufe mit sechs Sylvester-Paaren (Stufe 9) — Karten per Tastatur oder Klick aufdecken, Fehlpaarungen drehen sich nach kurzer Zeit um
+- Lunten-Timing-Stufe (Stufe 10): Funke läuft zur goldenen Marke, „Zünden" im richtigen Moment; zu früh oder zu spät ergibt einen Blindgänger mit erneutem Versuch
+- Das Lunten-Timing hat den Schalter „Ohne Zeitdruck"; bei reduzierter Bewegung startet es direkt im statischen Modus. Memory braucht keinen Schalter, weil es kein Zeitlimit hat

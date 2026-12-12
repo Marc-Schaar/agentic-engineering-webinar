@@ -128,7 +128,12 @@ const Quiz = (() => {
     continueButton.textContent = continueLabel();
     body.innerHTML = "";
 
-    if (stage.type === "text" || stage.type === "speedclick") {
+    if (
+      stage.type === "text" ||
+      stage.type === "speedclick" ||
+      stage.type === "memory" ||
+      stage.type === "sequence"
+    ) {
       Minigames.render(body, stage, {
         onCorrect: handleCorrect,
         onWrong: handleWrong,

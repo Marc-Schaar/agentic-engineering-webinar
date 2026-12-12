@@ -26,6 +26,8 @@ Danach `project-sylvester/index.html` im Browser öffnen. Der Datenserver muss w
   - **Multiple Choice** — eine von vier Antworten ist richtig.
   - **Texteingabe** — Antwort eintippen; Groß-/Kleinschreibung, Leerzeichen und Umlaute werden tolerant verglichen.
   - **Speedclick** — drei Funken in der vorgegebenen Reihenfolge anklicken. Tastaturbedienung (Tab/Enter/Leertaste) und der lokale Schalter „Ohne Zeitdruck" sind immer verfügbar.
+  - **Memory** — sechs Sylvester-Paare aufdecken; Fehlpaarungen drehen sich nach kurzer Zeit wieder um. Kein Zeitlimit, vollständig per Tastatur bedienbar.
+  - **Lunten-Timing** — den Funken bis zur goldenen Marke brennen lassen und im richtigen Moment „Zünden" drücken. Der Schalter „Ohne Zeitdruck" hält die Lunte an; bei reduzierter Bewegung startet die Stufe direkt in diesem Modus.
 - **Richtig:** Stufe gilt als gezündet, Belohnung erscheint, nächste Stufe wird frei.
 - **Falsch:** „Blindgänger — versuch's noch mal!", die Stufe bleibt bereit.
 - Gezündete Stufen bleiben anklickbar und zeigen ihre Belohnung erneut.
@@ -51,12 +53,12 @@ project-sylvester/
 │   ├── api.js         # Stufen und Profile von json-server laden/schreiben
 │   ├── state.js       # Fortschritt des aktiven Profils, Freischalt-Logik
 │   ├── render.js      # Batterie und Zustände rendern
-│   ├── minigames.js   # Texteingabe und Speedclick
+│   ├── minigames.js   # Texteingabe, Speedclick, Memory und Lunten-Timing
 │   ├── quiz.js        # Dialog, Aufgaben-Dispatch, Belohnung
 │   ├── finale.js      # Mitternachts-Finale (Canvas, Sound, Reduced Motion)
 │   ├── profile.js     # Profil-Auswahl, Anlegen und Löschen
 │   └── main.js        # Start, Profilwechsel, Reset, Fehlerbehandlung
-├── backend/db.json    # 12 Stufen (7 mc, 3 text, 2 speedclick) + Profile
+├── backend/db.json    # 12 Stufen (6 mc, 3 text, 1 speedclick, 1 memory, 1 sequence) + Profile
 ├── docs/adr/          # Architektur-Entscheidungen
 ├── specs/             # gehärtete Grill-Specs
 └── CHANGELOG.md
