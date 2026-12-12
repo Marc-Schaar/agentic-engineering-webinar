@@ -44,27 +44,49 @@ const Quiz = (() => {
   }
 
   async function handleCorrect() {
-    if (!currentStage || saving) return;
+    const stage = currentStage;
+    const profile = GameState.getProfile();
+    if (!stage || saving) return false;
     saving = true;
     try {
-      await GameState.markSolved(currentStage.stage);
+      await GameState.markSolved(stage.stage);
     } catch (error) {
-      setFeedback(
-        "Fortschritt konnte nicht gespeichert werden — läuft der Datenserver?",
-        "error"
-      );
       saving = false;
-      return;
+      if (currentStage === stage && dialog.open) {
+        setFeedback(
+          "Fortschritt konnte nicht gespeichert werden — läuft der Datenserver?",
+          "error"
+        );
+      }
+      return false;
+    }
+    saving = false;
+
+    // The player switched profiles while the save was in flight; whatever is
+    // shown now belongs to someone else.
+    if (GameState.getProfile() !== profile) return true;
+
+    const completed = GameState.isComplete();
+
+    // The dialog was closed (or another stage opened) while saving. Don't
+    // touch the UI of whatever is visible now.
+    if (currentStage !== stage || !dialog.open) {
+      if (completed && !dialog.open && !document.querySelector("dialog[open]")) {
+        // The last stage finished saving after the dialog was closed — the
+        // player still earned the finale.
+        Finale.open();
+      }
+      return true;
     }
 
-    justCompleted = GameState.isComplete();
+    justCompleted = completed;
     lockControls();
     setFeedback("Richtig!", "success");
-    rewardText.textContent = currentStage.reward;
+    rewardText.textContent = stage.reward;
     reward.hidden = false;
     continueButton.textContent = continueLabel();
     continueButton.focus();
-    saving = false;
+    return true;
   }
 
   function handleWrong(message) {

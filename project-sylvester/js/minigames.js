@@ -68,7 +68,15 @@ const Minigames = (() => {
       if (accepted) {
         input.disabled = true;
         submit.disabled = true;
-        handlers.onCorrect();
+        // Save first; if persisting fails, let the player submit again.
+        Promise.resolve(handlers.onCorrect()).then((saved) => {
+          if (saved === false) {
+            input.disabled = false;
+            submit.disabled = false;
+            input.focus();
+            input.select();
+          }
+        });
         return;
       }
 
@@ -280,8 +288,30 @@ const Minigames = (() => {
         buttons.forEach(({ button: other }) => {
           other.disabled = true;
         });
-        handlers.onCorrect();
+        Promise.resolve(handlers.onCorrect()).then((saved) => {
+          if (saved === false) addSaveRetry();
+        });
       }
+    }
+
+    function addSaveRetry() {
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "button button--ghost speedclick__retry";
+      retry.textContent = "Erneut speichern";
+      retry.addEventListener("click", () => {
+        retry.disabled = true;
+        Promise.resolve(handlers.onCorrect()).then((saved) => {
+          if (saved === false) {
+            retry.disabled = false;
+            retry.focus();
+          } else {
+            retry.remove();
+          }
+        });
+      });
+      root.appendChild(retry);
+      retry.focus();
     }
 
     relaxed.addEventListener("change", () => {

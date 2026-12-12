@@ -2,6 +2,9 @@
 
 ## [2026-12-12]
 
+- Speicherfehler sperren den Quiz-Dialog nicht mehr: Antworten lassen sich nach einer fehlgeschlagenen Speicherung erneut absenden; beim Speedclick gibt es dafür „Erneut speichern"
+- Wird das Rätsel während des Speicherns geschlossen oder eine andere Stufe geöffnet, landet die Belohnung nicht mehr auf der falschen Stufe
+- Ein Profilwechsel in einem anderen Tab schließt ein offenes Rätsel, damit Antworten nicht beim falschen Profil gespeichert werden
 - Epic 1: 12-stufige Feuerwerksbatterie mit sequenzieller Zündung hinzugefügt
 - Multiple-Choice-Rätsel mit Blindgänger-Feedback und Belohnung je Stufe
 - Fortschritt wird lokal gespeichert, übersteht einen Reload und lässt sich zurücksetzen

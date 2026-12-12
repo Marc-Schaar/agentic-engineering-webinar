@@ -174,6 +174,9 @@ const App = (() => {
     try {
       profiles = await Api.fetchProfiles();
       const active = profiles.find((profile) => profile.id === readActiveId());
+      // An open quiz belongs to the profile that was active when it opened.
+      // Close it before switching so answers aren't saved to another profile.
+      if (quizDialog.open) Quiz.close();
       if (active) {
         enterGame(active);
       } else {

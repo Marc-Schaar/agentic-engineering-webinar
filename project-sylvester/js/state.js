@@ -23,14 +23,17 @@ const GameState = (() => {
     return profile;
   }
 
-  function solvedList() {
-    return Array.from(solved).sort((a, b) => a - b);
+  function solvedList(solvedSet) {
+    return Array.from(solvedSet).sort((a, b) => a - b);
   }
 
-  async function persistSolved() {
-    const solvedStages = solvedList();
-    await Api.updateProfile(profile.id, { solvedStages });
-    profile.solvedStages = solvedStages;
+  // Writes progress for a captured profile. The active profile may change
+  // while the request is in flight, so never read the module state after an
+  // await here.
+  async function persistSolved(targetProfile, solvedSet) {
+    const solvedStages = solvedList(solvedSet);
+    await Api.updateProfile(targetProfile.id, { solvedStages });
+    targetProfile.solvedStages = solvedStages;
   }
 
   function isSolved(stageNumber) {
@@ -49,28 +52,32 @@ const GameState = (() => {
   }
 
   async function markSolved(stageNumber) {
-    if (!profile) {
+    const target = profile;
+    const solvedSet = solved;
+    if (!target) {
       throw new Error("Cannot save progress without an active profile");
     }
-    if (solved.has(stageNumber)) return;
+    if (solvedSet.has(stageNumber)) return;
 
-    solved.add(stageNumber);
+    solvedSet.add(stageNumber);
     try {
-      await persistSolved();
+      await persistSolved(target, solvedSet);
     } catch (error) {
-      solved.delete(stageNumber);
+      solvedSet.delete(stageNumber);
       throw error;
     }
   }
 
   async function reset() {
-    if (!profile) return;
-    const previous = new Set(solved);
-    solved = new Set();
+    const target = profile;
+    const solvedSet = solved;
+    if (!target) return;
+    const previous = new Set(solvedSet);
+    solvedSet.clear();
     try {
-      await persistSolved();
+      await persistSolved(target, solvedSet);
     } catch (error) {
-      solved = previous;
+      previous.forEach((stageNumber) => solvedSet.add(stageNumber));
       throw error;
     }
   }
