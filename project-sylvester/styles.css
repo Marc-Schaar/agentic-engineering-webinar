@@ -1674,6 +1674,43 @@ body[data-progress] .battery-wrap {
   background: rgba(245, 185, 66, 0.12);
 }
 
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.mode-switch__button {
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.mode-switch__button:hover {
+  color: var(--text);
+}
+
+.mode-switch__button[aria-pressed="true"] {
+  color: #1a1205;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+}
+
+.mode-switch__button:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
 .button:active:not(:disabled),
 .option:active:not(:disabled),
 .stage:active:not(:disabled) {

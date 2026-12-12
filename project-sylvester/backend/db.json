@@ -3,166 +3,536 @@
     {
       "stage": 1,
       "type": "mc",
-      "question": "Welches Land feiert den Jahreswechsel traditionell als erstes?",
-      "options": [
-        "Australien",
-        "Neuseeland",
-        "Kiribati (Line Islands)",
-        "Fidschi"
-      ],
-      "correctIndex": 2,
-      "reward": "✨ Funke gezündet — Stufe 1 brennt!",
       "fuseLabel": "Lunte 1",
-      "id": "rkB3X7giQEw"
+      "id": "rkB3X7giQEw",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Welches Land feiert den Jahreswechsel traditionell als erstes?",
+          "options": [
+            "Australien",
+            "Neuseeland",
+            "Kiribati (Line Islands)",
+            "Fidschi"
+          ],
+          "correctIndex": 2,
+          "reward": "✨ Funke gezündet — Stufe 1 brennt!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Welcher Brauch gehört traditionell zu Silvester in Deutschland?",
+          "options": [
+            "Bleigießen",
+            "Ostereier suchen",
+            "Maibaum aufstellen",
+            "Kürbisschnitzen"
+          ],
+          "correctIndex": 0,
+          "reward": "✨ Ein guter Vorsatz — Stufe 1 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Welche Inselgruppe liegt in der Zeitzone UTC+14 und begrüßt das neue Jahr am frühesten?",
+          "options": [
+            "Line Islands (Kiribati)",
+            "Hawaii",
+            "Tahiti",
+            "Bali"
+          ],
+          "correctIndex": 0,
+          "reward": "🌍 Erster Jahreswechsel weltweit — Stufe 1 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Welches Land wechselte 2011 die Zeitzone und übersprang dabei den 30. Dezember?",
+          "options": ["Samoa", "Tonga", "Fidschi", "Vanuatu"],
+          "correctIndex": 0,
+          "reward": "🗓️ Ein Tag weniger — Stufe 1 brennt!"
+        }
+      ]
     },
     {
       "stage": 2,
       "type": "text",
-      "question": "Wie heißt der deutsche Brauch, bei dem geschmolzenes Metall in Wasser gegossen wird?",
-      "answers": ["Bleigießen", "Bleigiessen", "Bleiguss"],
-      "placeholder": "Antwort eintippen …",
-      "reward": "💧 Der Funke springt weiter — Stufe 2 zischt!",
       "fuseLabel": "Lunte 2",
-      "id": "f_sD0WPon-w"
+      "id": "f_sD0WPon-w",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Wie heißt der deutsche Brauch, bei dem geschmolzenes Metall in Wasser gegossen wird?",
+          "answers": ["Bleigießen", "Bleigiessen", "Bleiguss"],
+          "placeholder": "Antwort eintippen …",
+          "reward": "💧 Der Funke springt weiter — Stufe 2 zischt!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Welches Metall wird beim klassischen Bleigießen erhitzt?",
+          "answers": ["Blei", "Bleikugeln", "Bleibarren"],
+          "placeholder": "Metall eingeben …",
+          "reward": "💧 Geschmolzen und gedeutet — Stufe 2 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Welches ungiftigere Metall ersetzt beim Bleigießen heute oft das Blei?",
+          "answers": ["Zinn", "Zinnlegierung"],
+          "placeholder": "Metall eingeben …",
+          "reward": "🧪 Kluger Ersatz — Stufe 2 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Welches chemische Symbol hat Blei?",
+          "answers": ["Pb"],
+          "placeholder": "Symbol eingeben …",
+          "reward": "⚗️ Pb erkannt — Stufe 2 brennt!"
+        }
+      ]
     },
     {
       "stage": 3,
       "type": "mc",
-      "question": "Was wünscht man sich in Deutschland zum Jahreswechsel traditionell?",
-      "options": [
-        "Frohe Ostern!",
-        "Einen guten Rutsch!",
-        "Schöne Feiertage!",
-        "Gute Besserung!"
-      ],
-      "correctIndex": 1,
-      "reward": "🎇 Stufe 3 leuchtet — guten Rutsch!",
       "fuseLabel": "Lunte 3",
-      "id": "varF1tYodjk"
+      "id": "varF1tYodjk",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Was wünscht man sich in Deutschland zum Jahreswechsel traditionell?",
+          "options": [
+            "Frohe Ostern!",
+            "Einen guten Rutsch!",
+            "Schöne Feiertage!",
+            "Gute Besserung!"
+          ],
+          "correctIndex": 1,
+          "reward": "🎇 Stufe 3 leuchtet — guten Rutsch!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Womit stößt man in Deutschland um Mitternacht traditionell an?",
+          "options": ["Sekt", "Milch", "Kaffee", "Apfelsaft"],
+          "correctIndex": 0,
+          "reward": "🥂 Prost — Stufe 3 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Woher stammt der Name des Monats Januar?",
+          "options": [
+            "Vom römischen Gott Janus",
+            "Vom Kaiser Augustus",
+            "Vom Wort für Schnee",
+            "Vom Sternbild Waage"
+          ],
+          "correctIndex": 0,
+          "reward": "🚪 Zwei Gesichter, ein Anfang — Stufe 3 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "In welchem Land feiert man den Jahreswechsel mit dem Brauch „First Footing“?",
+          "options": ["Schottland", "Portugal", "Griechenland", "Norwegen"],
+          "correctIndex": 0,
+          "reward": "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Der erste Gast bringt Glück — Stufe 3 brennt!"
+        }
+      ]
     },
     {
       "stage": 4,
       "type": "text",
-      "question": "Welches Tier gilt als Glückssymbol zum Jahreswechsel und steht für Wohlstand?",
-      "answers": ["Schwein", "Glücksschwein", "Gluecksschwein", "Ferkel"],
-      "placeholder": "Tier eingeben …",
-      "reward": "🐷 Glücksschwein an Bord — Stufe 4 brennt!",
       "fuseLabel": "Lunte 4",
-      "id": "WDb_9HmI1q8"
+      "id": "WDb_9HmI1q8",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Welches Tier gilt als Glückssymbol zum Jahreswechsel und steht für Wohlstand?",
+          "answers": ["Schwein", "Glücksschwein", "Gluecksschwein", "Ferkel"],
+          "placeholder": "Tier eingeben …",
+          "reward": "🐷 Glücksschwein an Bord — Stufe 4 brennt!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Welches vierblättrige Pflanzensymbol gilt als Glücksbringer?",
+          "answers": ["Kleeblatt", "Glücksklee", "Vierblättriges Kleeblatt"],
+          "placeholder": "Pflanze eingeben …",
+          "reward": "🍀 Vier Blätter Glück — Stufe 4 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Welcher Beruf gilt in Deutschland traditionell als Glücksbringer?",
+          "answers": ["Schornsteinfeger", "Kaminkehrer"],
+          "placeholder": "Beruf eingeben …",
+          "reward": "🧹 Glück auf dem Dach — Stufe 4 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Wie viele Blätter hat ein Glückskleeblatt?",
+          "answers": ["Vier", "4", "Vier Blätter", "4 Blätter"],
+          "placeholder": "Zahl eingeben …",
+          "reward": "🍀 Vier ist die Glückszahl — Stufe 4 zündet!"
+        }
+      ]
     },
     {
       "stage": 5,
       "type": "mc",
-      "question": "Wie viele Schläge schlägt die Turmuhr um Mitternacht?",
-      "options": [
-        "10",
-        "11",
-        "12",
-        "24"
-      ],
-      "correctIndex": 2,
-      "reward": "🔔 Zwölf Schläge — Stufe 5 zündet!",
       "fuseLabel": "Lunte 5",
-      "id": "ervVr1xp3cQ"
+      "id": "ervVr1xp3cQ",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Wie viele Schläge schlägt die Turmuhr um Mitternacht?",
+          "options": ["10", "11", "12", "24"],
+          "correctIndex": 2,
+          "reward": "🔔 Zwölf Schläge — Stufe 5 zündet!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Wie nennt man jemanden, der beruflich Feuerwerk abbrennt?",
+          "options": ["Pyrotechniker", "Astronaut", "Meteorologe", "Archivar"],
+          "correctIndex": 0,
+          "reward": "🧨 Fachmann am Zünder — Stufe 5 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Welcher Papst gilt als Namensgeber für den 31. Dezember?",
+          "options": ["Silvester I.", "Gregor I.", "Leo III.", "Pius IX."],
+          "correctIndex": 0,
+          "reward": "⛪ Ein Name für die letzte Nacht — Stufe 5 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Welches Metall erzeugt die typische grüne Farbe im Feuerwerk?",
+          "options": ["Barium", "Natrium", "Kalium", "Strontium"],
+          "correctIndex": 0,
+          "reward": "💚 Grünes Feuer — Stufe 5 brennt!"
+        }
+      ]
     },
     {
       "stage": 6,
       "type": "text",
-      "question": "Welche Frucht isst man in Spanien zu jedem Glockenschlag um Mitternacht?",
-      "answers": ["Weintraube", "Weintrauben", "Traube", "Trauben", "Uva"],
-      "placeholder": "Frucht eingeben …",
-      "reward": "🍇 Zwölf Trauben — Stufe 6 funkelt!",
       "fuseLabel": "Lunte 6",
-      "id": "pL5C__EAMC8"
+      "id": "pL5C__EAMC8",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Welche Frucht isst man in Spanien zu jedem Glockenschlag um Mitternacht?",
+          "answers": ["Weintraube", "Weintrauben", "Traube", "Trauben", "Uva"],
+          "placeholder": "Frucht eingeben …",
+          "reward": "🍇 Zwölf Trauben — Stufe 6 funkelt!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Wie viele Weintrauben isst man in Spanien traditionell zu Mitternacht?",
+          "answers": ["Zwölf", "12", "Zwoelf"],
+          "placeholder": "Zahl eingeben …",
+          "reward": "🍇 Glück für jeden Monat — Stufe 6 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Wie heißt der spanische Brauch mit den zwölf Trauben auf Spanisch?",
+          "answers": ["Las Uvas", "Las doce uvas", "Uvas de la suerte"],
+          "placeholder": "Spanischer Name …",
+          "reward": "🇪🇸 Las Uvas — Stufe 6 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "In welcher Stadt werden die zwölf Trauben live von der Puerta del Sol übertragen?",
+          "answers": ["Madrid"],
+          "placeholder": "Stadt eingeben …",
+          "reward": "🏙️ Live aus Madrid — Stufe 6 funkelt!"
+        }
+      ]
     },
     {
       "stage": 7,
       "type": "speedclick",
-      "question": "Zünde die drei Funken in der richtigen Reihenfolge!",
-      "instruction": "Klicke der Reihe nach: Sektkorken → Rakete → Feuerwerk.",
-      "sequence": [
-        { "icon": "🍾", "label": "Sektkorken" },
-        { "icon": "🚀", "label": "Rakete" },
-        { "icon": "🎆", "label": "Feuerwerk" }
-      ],
-      "timeLimitMs": 12000,
-      "reward": "🍲 Funkenkette gezündet — Stufe 7 brennt!",
       "fuseLabel": "Lunte 7",
-      "id": "9QpC59j5TMM"
+      "id": "9QpC59j5TMM",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Zünde die drei Funken in der richtigen Reihenfolge!",
+          "instruction": "Klicke der Reihe nach: Sektkorken → Rakete → Feuerwerk.",
+          "sequence": [
+            { "icon": "🍾", "label": "Sektkorken" },
+            { "icon": "🚀", "label": "Rakete" },
+            { "icon": "🎆", "label": "Feuerwerk" }
+          ],
+          "timeLimitMs": 12000,
+          "reward": "🍲 Funkenkette gezündet — Stufe 7 brennt!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Zünde die drei Funken in der richtigen Reihenfolge!",
+          "instruction": "Klicke der Reihe nach: Wunderkerze → Knaller → Rakete.",
+          "sequence": [
+            { "icon": "✨", "label": "Wunderkerze" },
+            { "icon": "🧨", "label": "Knaller" },
+            { "icon": "🚀", "label": "Rakete" }
+          ],
+          "timeLimitMs": 12000,
+          "reward": "✨ Glitzernde Kette — Stufe 7 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Vier Funken, eine Reihenfolge — bleib schnell!",
+          "instruction": "Klicke der Reihe nach: Sektkorken → Wunderkerze → Rakete → Feuerwerk.",
+          "sequence": [
+            { "icon": "🍾", "label": "Sektkorken" },
+            { "icon": "✨", "label": "Wunderkerze" },
+            { "icon": "🚀", "label": "Rakete" },
+            { "icon": "🎆", "label": "Feuerwerk" }
+          ],
+          "timeLimitMs": 9000,
+          "reward": "🔥 Vier Funken in Serie — Stufe 7 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Vier Funken, eine Reihenfolge — bleib schnell!",
+          "instruction": "Klicke der Reihe nach: Glocke → Knaller → Rakete → Feuerwerk.",
+          "sequence": [
+            { "icon": "🔔", "label": "Glocke" },
+            { "icon": "🧨", "label": "Knaller" },
+            { "icon": "🚀", "label": "Rakete" },
+            { "icon": "🎆", "label": "Feuerwerk" }
+          ],
+          "timeLimitMs": 8500,
+          "reward": "🔔 Mit Glockenschlag gezündet — Stufe 7 zündet!"
+        }
+      ]
     },
     {
       "stage": 8,
       "type": "mc",
-      "question": "Wie heißt der spanische Brauch mit den zwölf Trauben?",
-      "options": [
-        "Las Uvas",
-        "La Noche",
-        "El Año",
-        "La Fiesta"
-      ],
-      "correctIndex": 0,
-      "reward": "🇪🇸 ¡Las Uvas! — Stufe 8 ist gezündet!",
       "fuseLabel": "Lunte 8",
-      "id": "TogOolYPbj8"
+      "id": "TogOolYPbj8",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Wie heißt der spanische Brauch mit den zwölf Trauben?",
+          "options": ["Las Uvas", "La Noche", "El Año", "La Fiesta"],
+          "correctIndex": 0,
+          "reward": "🇪🇸 ¡Las Uvas! — Stufe 8 ist gezündet!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Wie viele Trauben isst man in Spanien zu Mitternacht?",
+          "options": ["6", "10", "12", "24"],
+          "correctIndex": 2,
+          "reward": "🍇 Zwölf Trauben — Stufe 8 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Zu welchem Zeitpunkt werden die zwölf Trauben in Spanien gegessen?",
+          "options": [
+            "Zu den zwölf Glockenschlägen um Mitternacht",
+            "Um 18 Uhr",
+            "Nach dem Feuerwerk",
+            "Am Neujahrsmorgen"
+          ],
+          "correctIndex": 0,
+          "reward": "🕛 Punkt Mitternacht — Stufe 8 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Welches Getränk wird in Spanien traditionell zu den zwölf Trauben serviert?",
+          "options": ["Cava", "Sangria", "Horchata", "Tinto de Verano"],
+          "correctIndex": 0,
+          "reward": "🥂 Cava zum Glück — Stufe 8 brennt!"
+        }
+      ]
     },
     {
       "stage": 9,
       "type": "memory",
-      "question": "Finde alle sechs Sylvester-Paare!",
-      "instruction": "Decke zwei Karten auf — gleiche Paare bleiben offen.",
-      "pairs": [
-        { "icon": "🎆", "label": "Feuerwerk" },
-        { "icon": "🚀", "label": "Rakete" },
-        { "icon": "🍀", "label": "Kleeblatt" },
-        { "icon": "🐷", "label": "Glücksschwein" },
-        { "icon": "🥂", "label": "Sektglas" },
-        { "icon": "⏰", "label": "Mitternachtsuhr" }
-      ],
-      "reward": "🧠 Alle Paare gefunden — Stufe 9 zündet!",
       "fuseLabel": "Lunte 9",
-      "id": "u5GhjDiekBM"
+      "id": "u5GhjDiekBM",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Finde alle sechs Sylvester-Paare!",
+          "instruction": "Decke zwei Karten auf — gleiche Paare bleiben offen.",
+          "pairs": [
+            { "icon": "🎆", "label": "Feuerwerk" },
+            { "icon": "🚀", "label": "Rakete" },
+            { "icon": "🍀", "label": "Kleeblatt" },
+            { "icon": "🐷", "label": "Glücksschwein" },
+            { "icon": "🥂", "label": "Sektglas" },
+            { "icon": "⏰", "label": "Mitternachtsuhr" }
+          ],
+          "reward": "🧠 Alle Paare gefunden — Stufe 9 zündet!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Finde alle sechs Sylvester-Paare!",
+          "instruction": "Decke zwei Karten auf — gleiche Paare bleiben offen.",
+          "pairs": [
+            { "icon": "🧨", "label": "Knaller" },
+            { "icon": "✨", "label": "Wunderkerze" },
+            { "icon": "🍾", "label": "Sektkorken" },
+            { "icon": "🥳", "label": "Partyhut" },
+            { "icon": "🎉", "label": "Konfetti" },
+            { "icon": "🌟", "label": "Stern" }
+          ],
+          "reward": "🧠 Party-Paare gefunden — Stufe 9 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Finde alle acht Sylvester-Paare!",
+          "instruction": "Decke zwei Karten auf — gleiche Paare bleiben offen.",
+          "pairs": [
+            { "icon": "🎆", "label": "Feuerwerk" },
+            { "icon": "🚀", "label": "Rakete" },
+            { "icon": "🍀", "label": "Kleeblatt" },
+            { "icon": "🐷", "label": "Glücksschwein" },
+            { "icon": "🥂", "label": "Sektglas" },
+            { "icon": "⏰", "label": "Mitternachtsuhr" },
+            { "icon": "🧨", "label": "Knaller" },
+            { "icon": "🔔", "label": "Glocke" }
+          ],
+          "reward": "🧠 Acht Paare — Stufe 9 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Finde alle acht Sylvester-Paare!",
+          "instruction": "Decke zwei Karten auf — gleiche Paare bleiben offen.",
+          "pairs": [
+            { "icon": "🍾", "label": "Sektkorken" },
+            { "icon": "🥳", "label": "Partyhut" },
+            { "icon": "🎉", "label": "Konfetti" },
+            { "icon": "🌟", "label": "Stern" },
+            { "icon": "🎊", "label": "Konfettibombe" },
+            { "icon": "🕛", "label": "Mitternacht" },
+            { "icon": "🎈", "label": "Luftballon" },
+            { "icon": "✨", "label": "Wunderkerze" }
+          ],
+          "reward": "🧠 Acht Party-Paare — Stufe 9 brennt!"
+        }
+      ]
     },
     {
       "stage": 10,
       "type": "sequence",
-      "question": "Die Feuerzangenbowle ist fast fertig — zünde im richtigen Moment!",
-      "instruction": "Drücke „Zünden“, sobald der Funke die goldene Marke erreicht.",
-      "fuseDurationMs": 4000,
-      "targetAtMs": 3200,
-      "windowMs": 800,
-      "reward": "💥 Punktlandung — Stufe 10 brennt!",
       "fuseLabel": "Lunte 10",
-      "id": "D70c2KRZB9w"
+      "id": "D70c2KRZB9w",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Die Feuerzangenbowle ist fast fertig — zünde im richtigen Moment!",
+          "instruction": "Drücke „Zünden“, sobald der Funke die goldene Marke erreicht.",
+          "fuseDurationMs": 4000,
+          "targetAtMs": 3200,
+          "windowMs": 800,
+          "reward": "💥 Punktlandung — Stufe 10 brennt!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Die Wunderkerze ist bereit — zünde im richtigen Moment!",
+          "instruction": "Drücke „Zünden“, sobald der Funke die goldene Marke erreicht.",
+          "fuseDurationMs": 4500,
+          "targetAtMs": 3600,
+          "windowMs": 800,
+          "reward": "✨ Funkenregen — Stufe 10 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Die Feuerzangenbowle brennt länger — triff die Marke genau!",
+          "instruction": "Drücke „Zünden“, sobald der Funke die goldene Marke erreicht.",
+          "fuseDurationMs": 5000,
+          "targetAtMs": 4000,
+          "windowMs": 600,
+          "reward": "🎯 Präzise gezündet — Stufe 10 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Die letzte Lunte brennt langsam — bleib konzentriert!",
+          "instruction": "Drücke „Zünden“, sobald der Funke die goldene Marke erreicht.",
+          "fuseDurationMs": 5500,
+          "targetAtMs": 4200,
+          "windowMs": 600,
+          "reward": "🕯️ Nervenstärke bewiesen — Stufe 10 zündet!"
+        }
+      ]
     },
     {
       "stage": 11,
       "type": "mc",
-      "question": "Wie heißt der letzte Tag des Jahres im deutschen Kalender?",
-      "options": [
-        "Silvester",
-        "Nikolaus",
-        "Heiligabend",
-        "Karfreitag"
-      ],
-      "correctIndex": 0,
-      "reward": "🎊 Stufe 11 brennt — nur noch eine Lunte!",
       "fuseLabel": "Lunte 11",
-      "id": "L2I6La1zeZc"
+      "id": "L2I6La1zeZc",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Wie heißt der letzte Tag des Jahres im deutschen Kalender?",
+          "options": ["Silvester", "Nikolaus", "Heiligabend", "Karfreitag"],
+          "correctIndex": 0,
+          "reward": "🎊 Stufe 11 brennt — nur noch eine Lunte!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Welcher Monat beginnt direkt nach Silvester?",
+          "options": ["Januar", "Dezember", "Februar", "März"],
+          "correctIndex": 0,
+          "reward": "📅 Neues Jahr, neuer Monat — Stufe 11 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "In welchem Jahr wurde der gregorianische Kalender eingeführt?",
+          "options": ["1582", "1492", "1648", "1789"],
+          "correctIndex": 0,
+          "reward": "📜 Kalenderreform — Stufe 11 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Welcher Papst führte den gregorianischen Kalender ein?",
+          "options": ["Gregor XIII.", "Silvester I.", "Leo X.", "Urban VIII."],
+          "correctIndex": 0,
+          "reward": "⛪ Weitblick bewiesen — Stufe 11 zündet!"
+        }
+      ]
     },
     {
       "stage": 12,
       "type": "mc",
-      "question": "Wofür steht „Auld Lang Syne“ im englischsprachigen Neujahrslied?",
-      "options": [
-        "Die gute alte Zeit",
-        "Frohes neues Jahr",
-        "Mitternacht",
-        "Glück und Segen"
-      ],
-      "correctIndex": 0,
-      "reward": "🎆 Die letzte Lunte brennt — das Finale wartet!",
       "fuseLabel": "Finale · Stufe 12",
-      "id": "ydqRMxCz1iQ"
+      "id": "ydqRMxCz1iQ",
+      "variants": [
+        {
+          "difficulty": "standard",
+          "question": "Wofür steht „Auld Lang Syne“ im englischsprachigen Neujahrslied?",
+          "options": [
+            "Die gute alte Zeit",
+            "Frohes neues Jahr",
+            "Mitternacht",
+            "Glück und Segen"
+          ],
+          "correctIndex": 0,
+          "reward": "🎆 Die letzte Lunte brennt — das Finale wartet!"
+        },
+        {
+          "difficulty": "standard",
+          "question": "Wann wird „Auld Lang Syne“ traditionell gesungen?",
+          "options": [
+            "Um Mitternacht zum Jahreswechsel",
+            "Am ersten Advent",
+            "An Ostern",
+            "Beim Erntedankfest"
+          ],
+          "correctIndex": 0,
+          "reward": "🎶 Mitternachtslied — Stufe 12 zündet!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Aus welcher Sprache stammt der Titel „Auld Lang Syne“?",
+          "options": ["Scots (Schottisch)", "Irisch", "Walisisch", "Altenglisch"],
+          "correctIndex": 0,
+          "reward": "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Schottische Wurzeln — Stufe 12 brennt!"
+        },
+        {
+          "difficulty": "expert",
+          "question": "Wer schrieb den Text zu „Auld Lang Syne“?",
+          "options": ["Robert Burns", "William Shakespeare", "Charles Dickens", "Walter Scott"],
+          "correctIndex": 0,
+          "reward": "📜 Dichter der alten Zeit — das Finale wartet!"
+        }
+      ]
     }
   ],
   "profiles": [],

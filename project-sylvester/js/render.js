@@ -156,7 +156,8 @@ const Render = (() => {
     stages
       .slice()
       .sort((a, b) => b.stage - a.stage)
-      .forEach((stage) => {
+      .forEach((entry) => {
+        const stage = GameState.getStage(entry.stage);
         battery.appendChild(renderStage(stage, stage.stage === highestStage));
       });
 
