@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Silvester-Feuerwerksbatterie</title>
+    <meta
+      name="description"
+      content="Zünde eine Feuerwerksbatterie Stufe für Stufe und erlebe das Mitternachts-Finale."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+
+    <header class="app-header">
+      <p class="eyebrow">12 Stufen · 12 Uhr</p>
+      <h1>Feuerwerksbatterie</h1>
+      <p class="tagline">
+        Zünde Lunte für Lunte — jede richtige Antwort lässt den Funken weiterspringen.
+      </p>
+      <div class="header-actions">
+        <p id="progress" class="progress" aria-live="polite">0 von 12 Stufen gezündet</p>
+        <button id="finale-button" class="button button--ghost" type="button" hidden>
+          Finale ansehen
+        </button>
+        <button id="reset-button" class="button button--ghost" type="button">
+          Fortschritt zurücksetzen
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="loading" class="notice" aria-busy="true">
+        <p>Lade die Batterie …</p>
+      </section>
+
+      <section id="error" class="notice notice--error" hidden>
+        <h2>Die Batterie ist nicht erreichbar</h2>
+        <p>Starte den Datenserver im Projektordner:</p>
+        <code>npx json-server project-sylvester/backend/db.json</code>
+        <p>Danach hier erneut versuchen.</p>
+        <button id="retry-button" class="button" type="button">Erneut versuchen</button>
+      </section>
+
+      <section id="schedule-notice" class="notice notice--locked" hidden>
+        <h2>Noch nicht so weit</h2>
+        <p id="schedule-notice-text"></p>
+        <p class="notice__hint">
+          Die Batterie lässt sich am 31.12. und am 1.1. ganztägig zünden.
+        </p>
+      </section>
+
+      <section id="battery-wrap" class="battery-wrap" hidden>
+        <ol
+          id="battery"
+          class="battery"
+          aria-label="Feuerwerksbatterie mit 12 Stufen"
+        ></ol>
+      </section>
+    </main>
+
+    <dialog id="quiz-dialog" class="quiz" aria-labelledby="quiz-title">
+      <div class="quiz__inner">
+        <div class="quiz__head">
+          <p id="quiz-stage" class="quiz__stage"></p>
+          <button
+            id="close-quiz"
+            class="icon-button"
+            type="button"
+            aria-label="Dialog schließen"
+          >
+            ×
+          </button>
+        </div>
+        <h2 id="quiz-title" class="quiz__question"></h2>
+        <div id="quiz-options" class="quiz__options"></div>
+        <p id="quiz-feedback" class="quiz__feedback" aria-live="polite"></p>
+        <div id="quiz-reward" class="quiz__reward" hidden>
+          <p id="quiz-reward-text" class="quiz__reward-text"></p>
+          <button id="continue-button" class="button" type="button">
+            Weiter zur nächsten Stufe
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="finale-dialog" class="finale" aria-labelledby="finale-greeting">
+      <canvas id="finale-canvas" class="finale__canvas" aria-hidden="true"></canvas>
+      <div class="finale__content">
+        <p class="finale__eyebrow">12 von 12 Lunten gezündet</p>
+        <h2 id="finale-greeting" class="finale__greeting" tabindex="-1">
+          Frohes neues Jahr!
+        </h2>
+        <p class="finale__subline">
+          Die ganze Batterie brennt — der Himmel gehört heute Nacht euch.
+        </p>
+        <div class="finale__actions">
+          <button id="finale-replay" class="button" type="button">
+            Nochmal spielen
+          </button>
+          <button id="finale-close" class="button button--ghost" type="button">
+            Schließen
+          </button>
+          <button
+            id="finale-sound"
+            class="button button--ghost"
+            type="button"
+            aria-pressed="false"
+          >
+            Ton einschalten
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="js/config.js"></script>
+    <script src="js/schedule.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/minigames.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/finale.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

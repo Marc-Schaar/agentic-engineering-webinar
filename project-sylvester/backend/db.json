@@ -1,0 +1,170 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "type": "mc",
+      "question": "Welches Land feiert den Jahreswechsel traditionell als erstes?",
+      "options": [
+        "Australien",
+        "Neuseeland",
+        "Kiribati (Line Islands)",
+        "Fidschi"
+      ],
+      "correctIndex": 2,
+      "reward": "✨ Funke gezündet — Stufe 1 brennt!",
+      "fuseLabel": "Lunte 1",
+      "id": "rkB3X7giQEw"
+    },
+    {
+      "stage": 2,
+      "type": "text",
+      "question": "Wie heißt der deutsche Brauch, bei dem geschmolzenes Metall in Wasser gegossen wird?",
+      "answers": ["Bleigießen", "Bleigiessen", "Bleiguss"],
+      "placeholder": "Antwort eintippen …",
+      "reward": "💧 Der Funke springt weiter — Stufe 2 zischt!",
+      "fuseLabel": "Lunte 2",
+      "id": "f_sD0WPon-w"
+    },
+    {
+      "stage": 3,
+      "type": "mc",
+      "question": "Was wünscht man sich in Deutschland zum Jahreswechsel traditionell?",
+      "options": [
+        "Frohe Ostern!",
+        "Einen guten Rutsch!",
+        "Schöne Feiertage!",
+        "Gute Besserung!"
+      ],
+      "correctIndex": 1,
+      "reward": "🎇 Stufe 3 leuchtet — guten Rutsch!",
+      "fuseLabel": "Lunte 3",
+      "id": "varF1tYodjk"
+    },
+    {
+      "stage": 4,
+      "type": "text",
+      "question": "Welches Tier gilt als Glückssymbol zum Jahreswechsel und steht für Wohlstand?",
+      "answers": ["Schwein", "Glücksschwein", "Gluecksschwein", "Ferkel"],
+      "placeholder": "Tier eingeben …",
+      "reward": "🐷 Glücksschwein an Bord — Stufe 4 brennt!",
+      "fuseLabel": "Lunte 4",
+      "id": "WDb_9HmI1q8"
+    },
+    {
+      "stage": 5,
+      "type": "mc",
+      "question": "Wie viele Schläge schlägt die Turmuhr um Mitternacht?",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "24"
+      ],
+      "correctIndex": 2,
+      "reward": "🔔 Zwölf Schläge — Stufe 5 zündet!",
+      "fuseLabel": "Lunte 5",
+      "id": "ervVr1xp3cQ"
+    },
+    {
+      "stage": 6,
+      "type": "text",
+      "question": "Welche Frucht isst man in Spanien zu jedem Glockenschlag um Mitternacht?",
+      "answers": ["Weintraube", "Weintrauben", "Traube", "Trauben", "Uva"],
+      "placeholder": "Frucht eingeben …",
+      "reward": "🍇 Zwölf Trauben — Stufe 6 funkelt!",
+      "fuseLabel": "Lunte 6",
+      "id": "pL5C__EAMC8"
+    },
+    {
+      "stage": 7,
+      "type": "speedclick",
+      "question": "Zünde die drei Funken in der richtigen Reihenfolge!",
+      "instruction": "Klicke der Reihe nach: Sektkorken → Rakete → Feuerwerk.",
+      "sequence": [
+        { "icon": "🍾", "label": "Sektkorken" },
+        { "icon": "🚀", "label": "Rakete" },
+        { "icon": "🎆", "label": "Feuerwerk" }
+      ],
+      "timeLimitMs": 12000,
+      "reward": "🍲 Funkenkette gezündet — Stufe 7 brennt!",
+      "fuseLabel": "Lunte 7",
+      "id": "9QpC59j5TMM"
+    },
+    {
+      "stage": 8,
+      "type": "mc",
+      "question": "Wie heißt der spanische Brauch mit den zwölf Trauben?",
+      "options": [
+        "Las Uvas",
+        "La Noche",
+        "El Año",
+        "La Fiesta"
+      ],
+      "correctIndex": 0,
+      "reward": "🇪🇸 ¡Las Uvas! — Stufe 8 ist gezündet!",
+      "fuseLabel": "Lunte 8",
+      "id": "TogOolYPbj8"
+    },
+    {
+      "stage": 9,
+      "type": "mc",
+      "question": "Was bedeutet die Redewendung „zwischen den Jahren“?",
+      "options": [
+        "Die Zeit zwischen Weihnachten und Neujahr",
+        "Die Tage vor Heiligabend",
+        "Den ersten Montag im Januar",
+        "Die Nacht vom 30. auf den 31. Dezember"
+      ],
+      "correctIndex": 0,
+      "reward": "📅 Stufe 9 knackt die Zeit — Funke frei!",
+      "fuseLabel": "Lunte 9",
+      "id": "u5GhjDiekBM"
+    },
+    {
+      "stage": 10,
+      "type": "speedclick",
+      "question": "Die Feuerzangenbowle ist fast fertig — zünde sie schnell!",
+      "instruction": "Klicke der Reihe nach: Zuckerhut → Zimtstab → Glühwein.",
+      "sequence": [
+        { "icon": "🍬", "label": "Zuckerhut" },
+        { "icon": "🌿", "label": "Zimtstab" },
+        { "icon": "🍷", "label": "Glühwein" }
+      ],
+      "timeLimitMs": 12000,
+      "reward": "🔥 Zuckerhut in Flammen — Stufe 10 glüht!",
+      "fuseLabel": "Lunte 10",
+      "id": "D70c2KRZB9w"
+    },
+    {
+      "stage": 11,
+      "type": "mc",
+      "question": "Wie heißt der letzte Tag des Jahres im deutschen Kalender?",
+      "options": [
+        "Silvester",
+        "Nikolaus",
+        "Heiligabend",
+        "Karfreitag"
+      ],
+      "correctIndex": 0,
+      "reward": "🎊 Stufe 11 brennt — nur noch eine Lunte!",
+      "fuseLabel": "Lunte 11",
+      "id": "L2I6La1zeZc"
+    },
+    {
+      "stage": 12,
+      "type": "mc",
+      "question": "Wofür steht „Auld Lang Syne“ im englischsprachigen Neujahrslied?",
+      "options": [
+        "Die gute alte Zeit",
+        "Frohes neues Jahr",
+        "Mitternacht",
+        "Glück und Segen"
+      ],
+      "correctIndex": 0,
+      "reward": "🎆 Die letzte Lunte brennt — das Finale wartet!",
+      "fuseLabel": "Finale · Stufe 12",
+      "id": "ydqRMxCz1iQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
