@@ -33,6 +33,14 @@
           <span id="progress-count" aria-hidden="true">0 von 12 Stufen gezündet</span>
           <span id="progress-announce" class="visually-hidden" role="status"></span>
         </p>
+        <div id="mode-switch" class="mode-switch" role="group" aria-label="Schwierigkeitsmodus">
+          <button id="mode-standard" class="mode-switch__button" type="button" aria-pressed="true">
+            Standard
+          </button>
+          <button id="mode-expert" class="mode-switch__button" type="button" aria-pressed="false">
+            Experte
+          </button>
+        </div>
         <button id="sound-toggle" class="button button--ghost" type="button" aria-pressed="false">
           Ton einschalten
         </button>
@@ -191,6 +199,7 @@
 
     <script src="js/config.js"></script>
     <script src="js/schedule.js"></script>
+    <script src="js/mode.js"></script>
     <script src="js/api.js"></script>
     <script src="js/state.js"></script>
     <script src="js/audio.js"></script>

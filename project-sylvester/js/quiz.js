@@ -215,6 +215,14 @@ const Quiz = (() => {
     return value;
   }
 
+  // Drop completion bookkeeping before a forced close (profile or mode switch),
+  // so the close handler cannot open a finale or burst for the new context.
+  function resetCompletion() {
+    justCompleted = false;
+    solvedStage = null;
+    currentStage = null;
+  }
+
   return {
     open,
     openSolved,
@@ -222,5 +230,6 @@ const Quiz = (() => {
     handleClose,
     consumeJustCompleted,
     consumeSolvedStage,
+    resetCompletion,
   };
 })();

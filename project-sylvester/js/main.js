@@ -15,6 +15,8 @@ const App = (() => {
   const retryButton = document.getElementById("retry-button");
   const finaleButton = document.getElementById("finale-button");
   const soundToggle = document.getElementById("sound-toggle");
+  const modeStandard = document.getElementById("mode-standard");
+  const modeExpert = document.getElementById("mode-expert");
   const closeQuizButton = document.getElementById("close-quiz");
   const continueButton = document.getElementById("continue-button");
   const quizDialog = document.getElementById("quiz-dialog");
@@ -63,6 +65,37 @@ const App = (() => {
     const enabled = Sound.isEnabled();
     soundToggle.setAttribute("aria-pressed", enabled ? "true" : "false");
     soundToggle.textContent = enabled ? "Ton ausschalten" : "Ton einschalten";
+  }
+
+  function paintModeSwitch() {
+    const mode = GameState.getMode();
+    modeStandard.setAttribute(
+      "aria-pressed",
+      mode === GameState.STANDARD ? "true" : "false"
+    );
+    modeExpert.setAttribute(
+      "aria-pressed",
+      mode === GameState.EXPERT ? "true" : "false"
+    );
+  }
+
+  function switchMode(nextMode) {
+    if (nextMode === GameState.getMode()) return;
+    const currentProfile = GameState.getProfile();
+    if (!currentProfile) return;
+
+    GameState.setMode(nextMode);
+    Mode.set(currentProfile.id, nextMode);
+    if (quizDialog.open) {
+      Quiz.resetCompletion();
+      Quiz.close();
+    }
+    clearSaveError();
+    // The switch lives in the header: keep it in view instead of jumping to
+    // the newly ready stage at the bottom of a fresh battery.
+    window.scrollTo({ top: 0, behavior: "auto" });
+    Render.renderAll({ scroll: false });
+    paintModeSwitch();
   }
 
   function showLoading() {
@@ -114,6 +147,7 @@ const App = (() => {
   function enterGame(profile) {
     activeId = profile.id;
     storeActiveId(profile.id);
+    GameState.setMode(Mode.get(profile.id));
     GameState.setProfile(profile);
     Profile.hide();
     loading.hidden = true;
@@ -123,6 +157,7 @@ const App = (() => {
     profileBar.hidden = false;
     updateProfileChip(profile);
     clearSaveError();
+    paintModeSwitch();
     showBattery();
     Render.renderAll();
   }
@@ -159,7 +194,9 @@ const App = (() => {
   async function resetProgress() {
     if (!GameState.getProfile()) return;
     const confirmed = window.confirm(
-      "Fortschritt wirklich zurücksetzen? Alle gezündeten Stufen dieses Profils werden wieder verriegelt."
+      "Fortschritt im Modus „" +
+        Mode.label(GameState.getMode()) +
+        "“ zurücksetzen? Alle gezündeten Stufen dieses Modus werden wieder verriegelt."
     );
     if (!confirmed) return;
 
@@ -207,7 +244,10 @@ const App = (() => {
       const active = profiles.find((profile) => profile.id === readActiveId());
       // An open quiz belongs to the profile that was active when it opened.
       // Close it before switching so answers aren't saved to another profile.
-      if (quizDialog.open) Quiz.close();
+      if (quizDialog.open) {
+        Quiz.resetCompletion();
+        Quiz.close();
+      }
       if (active) {
         enterGame(active);
       } else {
@@ -231,6 +271,10 @@ const App = (() => {
     finaleButton.addEventListener("click", Finale.open);
     switchProfileButton.addEventListener("click", showProfiles);
     soundToggle.addEventListener("click", () => Sound.toggle());
+    modeStandard.addEventListener("click", () =>
+      switchMode(GameState.STANDARD)
+    );
+    modeExpert.addEventListener("click", () => switchMode(GameState.EXPERT));
     window.addEventListener("soundchange", paintSoundToggle);
     window.addEventListener("saveerror", (event) => {
       if (event.detail && event.detail.message) {
@@ -241,6 +285,7 @@ const App = (() => {
     window.addEventListener("storage", handleStorage);
 
     paintSoundToggle();
+    paintModeSwitch();
 
     Profile.init({
       onEnter(profile) {

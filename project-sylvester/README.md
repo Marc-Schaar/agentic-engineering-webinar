@@ -14,13 +14,14 @@ Danach `project-sylvester/index.html` im Browser öffnen. Der Datenserver muss w
 ## Profile & Familienmodus
 
 - Vor der Batterie erscheint die Profil-Auswahl; jedes Profil hat einen Namen (2–12 Zeichen), ein Emoji und einen eigenen Fortschritt.
-- Der Fortschritt wird pro gelöster Stufe als `solvedStages[]` im Profil in `backend/db.json` gespeichert (`PATCH`). Nur die ID des aktiven Profils liegt in `localStorage`.
+- Der Fortschritt wird pro gelöster Stufe als `progress.standard[]` bzw. `progress.expert[]` im Profil in `backend/db.json` gespeichert (`PATCH`); ein früheres `solvedStages[]` wird als Standard-Fortschritt gelesen. Nur die ID des aktiven Profils und der zuletzt gewählte Modus liegen in `localStorage`.
 - „Profil wechseln" im Header führt zurück zur Auswahl; das aktive Profil bleibt nach einem Reload erhalten.
 - Profile lassen sich auf der Auswahl-Seite löschen (mit Bestätigung). „Fortschritt zurücksetzen" betrifft nur das aktive Profil.
 - Familienmodus heißt: nacheinander auf einem Gerät — kein Multiplayer und keine Synchronisation zwischen Geräten.
 
 ## Spielprinzip
 
+- **Zwei Modi:** „Standard" und „Experte" unterscheiden sich über die Aufgabeninhalte. Jede Stufe hat vier Varianten (zwei Standard, zwei Experte); pro Durchlauf wird eine passende zufällig gezogen und bleibt bis zum Lösen stabil. Der Umschalter im Header wechselt den Modus, jeder Modus hat eigenen Fortschritt.
 - Nur Stufe 1 ist zu Beginn zündbar; jede weitere Stufe wird erst nach Lösen der vorherigen freigeschaltet.
 - Jede Stufe hat einen Aufgabentyp:
   - **Multiple Choice** — eine von vier Antworten ist richtig.
@@ -51,6 +52,7 @@ project-sylvester/
 ├── js/
 │   ├── config.js      # API-URL, Storage-Keys, Avatare, Toggles
 │   ├── schedule.js    # Datums-/Countdown-Logik
+│   ├── mode.js        # Modus-Präferenz pro Profil (localStorage)
 │   ├── api.js         # Stufen und Profile von json-server laden/schreiben
 │   ├── state.js       # Fortschritt des aktiven Profils, Freischalt-Logik
 │   ├── audio.js       # Synthetische Ereignisklänge, globale Ton-Präferenz
@@ -61,7 +63,7 @@ project-sylvester/
 │   ├── finale.js      # Mitternachts-Finale (Canvas, Sound, Reduced Motion)
 │   ├── profile.js     # Profil-Auswahl, Anlegen und Löschen
 │   └── main.js        # Start, Profilwechsel, Reset, Fehlerbehandlung
-├── backend/db.json    # 12 Stufen (6 mc, 3 text, 1 speedclick, 1 memory, 1 sequence) + Profile
+├── backend/db.json    # 12 Stufen mit je 4 Varianten (2 Standard, 2 Experte) + Profile
 ├── docs/adr/          # Architektur-Entscheidungen
 ├── specs/             # gehärtete Grill-Specs
 └── CHANGELOG.md
@@ -74,6 +76,7 @@ project-sylvester/
 - `API_BASE` — Adresse des json-servers (Default `http://localhost:3000`).
 - `COUNTDOWN_ENABLED` — aktiviert die Datums-Logik (siehe oben).
 - `ACTIVE_PROFILE_KEY` — Schlüssel für die ID des aktiven Profils (der Fortschritt selbst liegt in der DB).
+- `sylvester.mode.v1.<profilId>` — im Code (`js/mode.js`) definierter Schlüssel für den zuletzt gewählten Modus pro Profil.
 - `AVATARS` — Auswahl der Emoji-Avatare für neue Profile.
 - `SOUND_KEY` — Schlüssel für die Ton-Präferenz von Spiel und Finale (Default: aus).
 - `FINALE_DURATION_MS` — Dauer der Feuerwerks-Animation (Default `9000`).

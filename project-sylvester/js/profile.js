@@ -67,12 +67,15 @@ const Profile = (() => {
     const select = document.createElement("button");
     select.type = "button";
     select.className = "profile-card__select";
-    const solved = Array.isArray(profile.solvedStages)
-      ? profile.solvedStages.length
-      : 0;
+    const counts = GameState.progressCounts(profile);
     select.setAttribute(
       "aria-label",
-      profile.name + ", " + solved + " von 12 Stufen gezündet"
+      profile.name +
+        ", Standard " +
+        counts.standard +
+        " von 12 Stufen, Experte " +
+        counts.expert +
+        " von 12 Stufen"
     );
     if (profile.id === activeId) select.setAttribute("aria-current", "true");
 
@@ -98,7 +101,12 @@ const Profile = (() => {
 
     const progress = document.createElement("span");
     progress.className = "profile-card__progress";
-    progress.textContent = solved + " von 12 Stufen gezündet";
+    progress.textContent =
+      "Standard " +
+      counts.standard +
+      "/12 · Experte " +
+      counts.expert +
+      "/12";
 
     select.append(avatar, nameRow, progress);
     select.addEventListener("click", () => handlers.onEnter(profile));
@@ -169,7 +177,7 @@ const Profile = (() => {
       const created = await Api.createProfile({
         name,
         avatar: selectedAvatar(),
-        solvedStages: [],
+        progress: { standard: [], expert: [] },
         createdAt: new Date().toISOString(),
       });
       profiles.push(created);
