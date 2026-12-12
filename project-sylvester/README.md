@@ -32,6 +32,7 @@ Danach `project-sylvester/index.html` im Browser öffnen. Der Datenserver muss w
 - **Falsch:** „Blindgänger — versuch's noch mal!", die Stufe bleibt bereit.
 - Gezündete Stufen bleiben anklickbar und zeigen ihre Belohnung erneut.
 - Nach der letzten Stufe startet das **Mitternachts-Finale**: ein dreiphasiges Feuerwerk mit Gruß, standardmäßig ohne Ton (umschaltbar). `prefers-reduced-motion` ersetzt die Animation durch eine ruhige, statische Szene.
+- **Atmosphäre:** Ereignisklänge (synthetisch per Web Audio), Funken-Burst beim Zünden einer Stufe, Rauch/Puls bei Blindgängern und ein Hintergrund, der mit dem Fortschritt wärmer wird. Der Ton ist standardmäßig aus; ein Umschalter im Header steuert alle Klänge inklusive Finale. Bei `prefers-reduced-motion` entfallen Partikel und Puls-Animationen.
 - Fortschritt überlebt einen Reload, weil er im Profil in `backend/db.json` liegt; „Fortschritt zurücksetzen" verriegelt alle Stufen des aktiven Profils wieder. Der komplette Durchlauf lässt sich über „Nochmal spielen" im Finale neu starten.
 
 ## Datums-Logik
@@ -52,7 +53,9 @@ project-sylvester/
 │   ├── schedule.js    # Datums-/Countdown-Logik
 │   ├── api.js         # Stufen und Profile von json-server laden/schreiben
 │   ├── state.js       # Fortschritt des aktiven Profils, Freischalt-Logik
-│   ├── render.js      # Batterie und Zustände rendern
+│   ├── audio.js       # Synthetische Ereignisklänge, globale Ton-Präferenz
+│   ├── effects.js     # Gemeinsame Canvas-Schicht für Funken und Rauch
+│   ├── render.js      # Batterie, Zustände und fortschrittsabhängiger Hintergrund
 │   ├── minigames.js   # Texteingabe, Speedclick, Memory und Lunten-Timing
 │   ├── quiz.js        # Dialog, Aufgaben-Dispatch, Belohnung
 │   ├── finale.js      # Mitternachts-Finale (Canvas, Sound, Reduced Motion)
@@ -72,7 +75,7 @@ project-sylvester/
 - `COUNTDOWN_ENABLED` — aktiviert die Datums-Logik (siehe oben).
 - `ACTIVE_PROFILE_KEY` — Schlüssel für die ID des aktiven Profils (der Fortschritt selbst liegt in der DB).
 - `AVATARS` — Auswahl der Emoji-Avatare für neue Profile.
-- `SOUND_KEY` — Schlüssel für die Ton-Präferenz des Finales (Default: aus).
+- `SOUND_KEY` — Schlüssel für die Ton-Präferenz von Spiel und Finale (Default: aus).
 - `FINALE_DURATION_MS` — Dauer der Feuerwerks-Animation (Default `9000`).
 - `SPEEDCLICK_DEFAULT_LIMIT_MS` — Fallback-Zeitlimit, falls eine Stufe keins mitbringt.
 

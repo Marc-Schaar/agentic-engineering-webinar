@@ -8,10 +8,13 @@ const Quiz = (() => {
   const reward = document.getElementById("quiz-reward");
   const rewardText = document.getElementById("quiz-reward-text");
   const continueButton = document.getElementById("continue-button");
+  const SAVE_ERROR =
+    "Fortschritt konnte nicht gespeichert werden — läuft der Datenserver?";
 
   let currentStage = null;
   let justCompleted = false;
   let saving = false;
+  let solvedStage = null;
 
   function resetFeedback() {
     feedback.textContent = "";
@@ -52,11 +55,21 @@ const Quiz = (() => {
       await GameState.markSolved(stage.stage);
     } catch (error) {
       saving = false;
-      if (currentStage === stage && dialog.open) {
-        setFeedback(
-          "Fortschritt konnte nicht gespeichert werden — läuft der Datenserver?",
-          "error"
-        );
+      if (GameState.getProfile() === profile) {
+        // The stage was removed from the solved set again; repaint so the
+        // battery never keeps showing unpersisted progress.
+        Render.renderAll();
+        if (currentStage === stage && dialog.open) {
+          setFeedback(SAVE_ERROR, "error");
+        } else {
+          // The dialog is gone (closed or another stage opened), so the
+          // in-dialog retry cannot be reached. Announce it globally instead.
+          window.dispatchEvent(
+            new CustomEvent("saveerror", {
+              detail: { message: SAVE_ERROR },
+            })
+          );
+        }
       }
       return false;
     }
@@ -86,11 +99,18 @@ const Quiz = (() => {
     reward.hidden = false;
     continueButton.textContent = continueLabel();
     continueButton.focus();
+    solvedStage = stage;
+    Sound.play("success");
     return true;
   }
 
   function handleWrong(message) {
     setFeedback(message, "error");
+    feedback.classList.remove("quiz__feedback--pulse");
+    // Restart the pulse animation even for repeated misses.
+    void feedback.offsetWidth;
+    feedback.classList.add("quiz__feedback--pulse");
+    Sound.play("wrong");
   }
 
   function renderMc(stage) {
@@ -100,6 +120,7 @@ const Quiz = (() => {
       button.className = "option";
       button.textContent = option;
       button.addEventListener("click", () => {
+        Sound.play("ui");
         if (index === stage.correctIndex) {
           body.children[index].classList.add("option--correct");
           handleCorrect();
@@ -120,6 +141,7 @@ const Quiz = (() => {
     }
 
     currentStage = stage;
+    solvedStage = null;
 
     stageLabel.textContent = stage.fuseLabel;
     title.textContent = stage.question;
@@ -144,12 +166,20 @@ const Quiz = (() => {
     }
 
     dialog.showModal();
-    const firstControl = body.querySelector("button, input");
+    // Prefer the actual task control; the generic fallback can otherwise land
+    // on the "Ohne Zeitdruck" switch that precedes the sparks in the DOM.
+    const firstControl =
+      body.querySelector(".memory__card") ||
+      body.querySelector(".speedclick__item") ||
+      body.querySelector(".sequence__ignite") ||
+      body.querySelector(".answer-form__input") ||
+      body.querySelector("button, input");
     if (firstControl) firstControl.focus();
   }
 
   function openSolved(stage) {
     currentStage = stage;
+    solvedStage = null;
 
     Minigames.cleanup();
     stageLabel.textContent = stage.fuseLabel;
@@ -178,5 +208,19 @@ const Quiz = (() => {
     return value;
   }
 
-  return { open, openSolved, close, handleClose, consumeJustCompleted };
+  // The stage solved in the dialog that just closed; used to anchor the burst.
+  function consumeSolvedStage() {
+    const value = solvedStage;
+    solvedStage = null;
+    return value;
+  }
+
+  return {
+    open,
+    openSolved,
+    close,
+    handleClose,
+    consumeJustCompleted,
+    consumeSolvedStage,
+  };
 })();

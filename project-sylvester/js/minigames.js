@@ -30,6 +30,7 @@ const Minigames = (() => {
     retry.className = "button button--ghost speedclick__retry";
     retry.textContent = "Erneut speichern";
     retry.addEventListener("click", () => {
+      Sound.play("ui");
       retry.disabled = true;
       Promise.resolve(handlers.onCorrect()).then((saved) => {
         if (saved === false) {
@@ -76,6 +77,7 @@ const Minigames = (() => {
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      Sound.play("ui");
       const guess = normalize(input.value);
       if (!guess) {
         handlers.onWrong("Blindgänger — tippe zuerst eine Antwort ein.");
@@ -238,6 +240,7 @@ const Minigames = (() => {
       retry.className = "button button--ghost speedclick__retry";
       retry.textContent = "Nochmal versuchen";
       retry.addEventListener("click", () => {
+        Sound.play("ui");
         retry.remove();
         finished = false;
         nextIndex = 0;
@@ -290,6 +293,7 @@ const Minigames = (() => {
 
     function handleClick(button, item) {
       if (finished) return;
+      Sound.play("ui");
       if (!attemptStarted) startTimer();
 
       const expected = sequence[nextIndex];
@@ -407,6 +411,7 @@ const Minigames = (() => {
     function handleCard(entry) {
       if (lock || entry.matched || entry.revealed) return;
       reveal(entry);
+      Sound.play("flip");
 
       if (!first) {
         first = entry;
@@ -419,7 +424,10 @@ const Minigames = (() => {
         first.matched = true;
         second.matched = true;
         [first, second].forEach((match) => {
-          match.button.classList.add("memory__card--matched");
+          match.button.classList.add(
+            "memory__card--matched",
+            "memory__card--sparkle"
+          );
           match.button.setAttribute(
             "aria-label",
             "Karte " + match.index + ", gefunden: " + match.card.label
@@ -427,6 +435,7 @@ const Minigames = (() => {
         });
         matchedPairs += 1;
         first = null;
+        Sound.play("match");
         setStatus(
           "Paar gefunden: " +
             second.card.label +
@@ -451,6 +460,7 @@ const Minigames = (() => {
       }
 
       lock = true;
+      Sound.play("mismatch");
       setStatus("Kein Paar — die Karten drehen sich gleich wieder um.");
       flipTimer = window.setTimeout(() => {
         flipTimer = null;
@@ -625,7 +635,7 @@ const Minigames = (() => {
       }
       paintSpark(elapsed);
       if (elapsed > windowEndMs) {
-        fail("Blindgänger — zu spät. Die Lunte ist durchgebrannt.");
+        fail("Blindgänger — zu spät. Die Lunte ist durchgebrannt.", "burnout");
       }
     }
 
@@ -636,6 +646,7 @@ const Minigames = (() => {
       ignite.disabled = true;
       relaxed.disabled = true;
       spark.classList.add("sequence__spark--lit");
+      Sound.play("ignite");
       // The quiz feedback announces the result; keep this live region quiet.
       setStatus("");
       Promise.resolve(handlers.onCorrect()).then((saved) => {
@@ -643,13 +654,14 @@ const Minigames = (() => {
       });
     }
 
-    function fail(message) {
+    function fail(message, sound) {
       if (done) return;
       done = true;
       stopTicker();
       ignite.disabled = true;
       relaxed.disabled = true;
       spark.classList.add("sequence__spark--failed");
+      Sound.play(sound || "wrong");
       // The quiz feedback announces the miss; don't repeat it in a second
       // aria-live region.
       setStatus("");
@@ -660,6 +672,7 @@ const Minigames = (() => {
       retry.className = "button button--ghost speedclick__retry";
       retry.textContent = "Nochmal versuchen";
       retry.addEventListener("click", () => {
+        Sound.play("ui");
         retry.remove();
         done = false;
         ignite.disabled = false;
@@ -685,7 +698,7 @@ const Minigames = (() => {
         return;
       }
       if (elapsed > windowEndMs) {
-        fail("Blindgänger — zu spät. Die Lunte ist durchgebrannt.");
+        fail("Blindgänger — zu spät. Die Lunte ist durchgebrannt.", "burnout");
         return;
       }
       succeed(elapsed);
@@ -695,6 +708,7 @@ const Minigames = (() => {
 
     relaxed.addEventListener("change", () => {
       if (done) return;
+      Sound.play("ui");
       done = false;
       if (typeof handlers.onRetry === "function") handlers.onRetry();
       startAttempt();

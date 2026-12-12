@@ -19,3 +19,9 @@
 - Epic 4: Memory-Stufe mit sechs Sylvester-Paaren (Stufe 9) — Karten per Tastatur oder Klick aufdecken, Fehlpaarungen drehen sich nach kurzer Zeit um
 - Lunten-Timing-Stufe (Stufe 10): Funke läuft zur goldenen Marke, „Zünden" im richtigen Moment; zu früh oder zu spät ergibt einen Blindgänger mit erneutem Versuch
 - Das Lunten-Timing hat den Schalter „Ohne Zeitdruck"; bei reduzierter Bewegung startet es direkt im statischen Modus. Memory braucht keinen Schalter, weil es kein Zeitlimit hat
+- Epic 5: Atmosphäre — synthetische Klänge für Zünden, Blindgänger und Mini-Games; standardmäßig aus, ein Umschalter im Header steuert Spiel und Finale gemeinsam
+- Funken-Burst auf der gezündeten Stufe, Rauch/Puls bei Blindgängern und ein einmaliges Aufleuchten gefundener Memory-Paare
+- Der Hintergrund wird mit dem Fortschritt wärmer (Himmel, Sterne, Glühen); kurze Übergänge für Dialog, Belohnung und Fortschrittszähler
+- Bei reduzierter Bewegung entfallen Partikel und Puls-Animationen, der Fortschritt bleibt farblich sichtbar
+- Schlägt das Speichern nach dem Schließen eines Rätsels fehl, meldet die Seite den Fehler sichtbar und setzt die Stufe zurück, statt Fortschritt vorzutäuschen
+- Im Speedclick landet der Tastaturfokus direkt auf dem ersten Funken statt auf dem Schalter „Ohne Zeitdruck"

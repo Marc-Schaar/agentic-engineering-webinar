@@ -1591,3 +1591,171 @@ h1 {
     padding-right: 42px;
   }
 }
+
+/* Atmosphere (Epic 5) */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.effects-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+body {
+  --progress-ratio: 0;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 112%, rgba(245, 185, 66, 0.22), transparent 56%),
+    radial-gradient(circle at 16% 22%, rgba(110, 231, 216, 0.07), transparent 46%);
+  opacity: calc(var(--progress-ratio) * 0.9);
+  transition: opacity 0.8s ease;
+}
+
+.sky {
+  transition: opacity 0.8s ease;
+  opacity: calc(0.55 + var(--progress-ratio) * 0.22);
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(2px 2px at 18% 24%, rgba(255, 215, 122, 0.9), transparent 60%),
+    radial-gradient(2px 2px at 72% 18%, rgba(255, 155, 143, 0.75), transparent 60%),
+    radial-gradient(2.5px 2.5px at 84% 42%, rgba(110, 231, 216, 0.7), transparent 60%),
+    radial-gradient(2px 2px at 34% 12%, rgba(139, 157, 255, 0.7), transparent 60%);
+  opacity: clamp(0, calc((var(--progress-ratio) - 0.45) * 1.8), 0.85);
+  transition: opacity 0.8s ease;
+}
+
+.battery-wrap {
+  transition: box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+body[data-progress] .battery-wrap {
+  border-color: rgba(245, 185, 66, calc(0.12 + var(--progress-ratio) * 0.25));
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.5),
+    0 0 calc(18px + var(--progress-ratio) * 46px)
+      rgba(245, 185, 66, calc(0.06 + var(--progress-ratio) * 0.18)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.button {
+  transition: transform 0.12s ease, border-color 0.15s ease,
+    background 0.15s ease, color 0.15s ease;
+}
+
+#game-actions .button--ghost[aria-pressed="true"] {
+  color: var(--gold-bright);
+  border-color: rgba(245, 185, 66, 0.55);
+  background: rgba(245, 185, 66, 0.12);
+}
+
+.button:active:not(:disabled),
+.option:active:not(:disabled),
+.stage:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.stage--pulse {
+  animation: stagePulse 0.65s ease-out;
+}
+
+@keyframes stagePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(245, 185, 66, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 185, 66, 0);
+  }
+}
+
+.quiz__feedback--pulse {
+  animation: feedbackPulse 0.38s ease-out;
+}
+
+@keyframes feedbackPulse {
+  0% {
+    transform: translateX(-2px);
+    text-shadow: 0 0 0 rgba(255, 155, 143, 0);
+  }
+  30% {
+    transform: translateX(2px);
+    text-shadow: 0 0 14px rgba(255, 155, 143, 0.55);
+  }
+  60% {
+    transform: translateX(-1px);
+  }
+  100% {
+    transform: none;
+    text-shadow: none;
+  }
+}
+
+.memory__card--sparkle {
+  animation: cardSparkle 0.6s ease-out;
+}
+
+@keyframes cardSparkle {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(255, 215, 122, 0.7),
+      0 0 18px rgba(245, 185, 66, 0.45);
+  }
+  100% {
+    box-shadow:
+      0 0 0 10px rgba(255, 215, 122, 0),
+      0 0 26px rgba(245, 185, 66, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz[open],
+  .finale[open],
+  .quiz::backdrop,
+  .quiz__reward,
+  .quiz__feedback--pulse,
+  .memory__card--sparkle,
+  .stage--pulse {
+    animation: none;
+  }
+
+  body::after,
+  .sky,
+  .sky::after,
+  .battery-wrap {
+    transition: none;
+  }
+
+  .button:active:not(:disabled),
+  .option:active:not(:disabled),
+  .stage:active:not(:disabled) {
+    transform: none;
+  }
+}

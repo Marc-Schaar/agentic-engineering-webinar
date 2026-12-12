@@ -25,24 +25,6 @@ const Finale = (() => {
   let lastSpawn = 0;
   let lastFrameTime = 0;
   let spawning = true;
-  let soundEnabled = readSoundPreference();
-  let audioContext = null;
-
-  function readSoundPreference() {
-    try {
-      return localStorage.getItem(CONFIG.SOUND_KEY) === "on";
-    } catch (error) {
-      return false;
-    }
-  }
-
-  function storeSoundPreference() {
-    try {
-      localStorage.setItem(CONFIG.SOUND_KEY, soundEnabled ? "on" : "off");
-    } catch (error) {
-      /* Storage may be blocked; the toggle still works for this visit. */
-    }
-  }
 
   function paletteFor(elapsed) {
     let palette = PHASES[0].colors;
@@ -91,7 +73,7 @@ const Finale = (() => {
       });
     }
 
-    playBurstSound(isWillow);
+    Sound.play("finaleBoom", { willow: isWillow });
   }
 
   function drawParticles(delta) {
@@ -180,55 +162,10 @@ const Finale = (() => {
     particles = [];
   }
 
-  function ensureAudio() {
-    if (audioContext) return audioContext;
-    const AudioCtor = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtor) return null;
-    audioContext = new AudioCtor();
-    return audioContext;
-  }
-
-  function playBurstSound(isWillow) {
-    if (!soundEnabled) return;
-    const audio = ensureAudio();
-    if (!audio) return;
-    if (audio.state === "suspended") audio.resume();
-
-    const now = audio.currentTime;
-    const boom = audio.createOscillator();
-    const boomGain = audio.createGain();
-    boom.type = "sine";
-    boom.frequency.setValueAtTime(120, now);
-    boom.frequency.exponentialRampToValueAtTime(38, now + 0.32);
-    boomGain.gain.setValueAtTime(0.0001, now);
-    boomGain.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
-    boomGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-    boom.connect(boomGain).connect(audio.destination);
-    boom.start(now);
-    boom.stop(now + 0.5);
-
-    const length = Math.floor(audio.sampleRate * (isWillow ? 0.4 : 0.22));
-    const noiseBuffer = audio.createBuffer(1, length, audio.sampleRate);
-    const data = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < length; i += 1) {
-      data[i] = (Math.random() * 2 - 1) * (1 - i / length);
-    }
-
-    const noise = audio.createBufferSource();
-    const noiseGain = audio.createGain();
-    const filter = audio.createBiquadFilter();
-    filter.type = "highpass";
-    filter.frequency.value = isWillow ? 1200 : 2200;
-    noise.buffer = noiseBuffer;
-    noiseGain.gain.setValueAtTime(0.09, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
-    noise.connect(filter).connect(noiseGain).connect(audio.destination);
-    noise.start(now);
-  }
-
   function paintSoundButton() {
-    soundButton.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
-    soundButton.textContent = soundEnabled ? "Ton ausschalten" : "Ton einschalten";
+    const enabled = Sound.isEnabled();
+    soundButton.setAttribute("aria-pressed", enabled ? "true" : "false");
+    soundButton.textContent = enabled ? "Ton ausschalten" : "Ton einschalten";
   }
 
   function open() {
@@ -283,18 +220,13 @@ const Finale = (() => {
   }
 
   function toggleSound() {
-    soundEnabled = !soundEnabled;
-    storeSoundPreference();
-    paintSoundButton();
-    if (soundEnabled) {
-      const audio = ensureAudio();
-      if (audio && audio.state === "suspended") audio.resume();
-    }
+    Sound.toggle();
   }
 
   function init() {
     paintSoundButton();
     soundButton.addEventListener("click", toggleSound);
+    window.addEventListener("soundchange", paintSoundButton);
     replayButton.addEventListener("click", replay);
     closeButton.addEventListener("click", close);
     dialog.addEventListener("close", handleDialogClose);

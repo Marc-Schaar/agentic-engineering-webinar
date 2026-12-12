@@ -14,6 +14,7 @@ const App = (() => {
   const resetButton = document.getElementById("reset-button");
   const retryButton = document.getElementById("retry-button");
   const finaleButton = document.getElementById("finale-button");
+  const soundToggle = document.getElementById("sound-toggle");
   const closeQuizButton = document.getElementById("close-quiz");
   const continueButton = document.getElementById("continue-button");
   const quizDialog = document.getElementById("quiz-dialog");
@@ -58,8 +59,15 @@ const App = (() => {
     profileChipName.textContent = profile.name;
   }
 
+  function paintSoundToggle() {
+    const enabled = Sound.isEnabled();
+    soundToggle.setAttribute("aria-pressed", enabled ? "true" : "false");
+    soundToggle.textContent = enabled ? "Ton ausschalten" : "Ton einschalten";
+  }
+
   function showLoading() {
     clearSaveError();
+    Render.resetAtmosphere();
     loading.hidden = false;
     error.hidden = true;
     scheduleNotice.hidden = true;
@@ -81,6 +89,7 @@ const App = (() => {
 
   function showError() {
     clearSaveError();
+    Render.resetAtmosphere();
     loading.hidden = true;
     scheduleNotice.hidden = true;
     batteryWrap.hidden = true;
@@ -91,6 +100,7 @@ const App = (() => {
 
   function showProfiles() {
     clearSaveError();
+    Render.resetAtmosphere();
     loading.hidden = true;
     error.hidden = true;
     scheduleNotice.hidden = true;
@@ -166,7 +176,25 @@ const App = (() => {
 
   function handleQuizClose() {
     Quiz.handleClose();
+    const solvedStage = Quiz.consumeSolvedStage();
     Render.renderAll();
+
+    if (solvedStage) {
+      const button = document.querySelector(
+        '[data-stage="' + solvedStage.stage + '"]'
+      );
+      if (button) {
+        const rect = button.getBoundingClientRect();
+        Effects.burst(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2
+        );
+        button.classList.remove("stage--pulse");
+        void button.offsetWidth;
+        button.classList.add("stage--pulse");
+      }
+    }
+
     if (Quiz.consumeJustCompleted()) {
       Finale.open();
     }
@@ -184,6 +212,7 @@ const App = (() => {
         enterGame(active);
       } else {
         activeId = null;
+        storeActiveId(null);
         showProfiles();
       }
     } catch (requestError) {
@@ -195,11 +224,23 @@ const App = (() => {
     resetButton.addEventListener("click", resetProgress);
     retryButton.addEventListener("click", start);
     closeQuizButton.addEventListener("click", Quiz.close);
-    continueButton.addEventListener("click", Quiz.close);
+    continueButton.addEventListener("click", () => {
+      Sound.play("ui");
+      Quiz.close();
+    });
     finaleButton.addEventListener("click", Finale.open);
     switchProfileButton.addEventListener("click", showProfiles);
+    soundToggle.addEventListener("click", () => Sound.toggle());
+    window.addEventListener("soundchange", paintSoundToggle);
+    window.addEventListener("saveerror", (event) => {
+      if (event.detail && event.detail.message) {
+        showSaveError(event.detail.message);
+      }
+    });
     quizDialog.addEventListener("close", handleQuizClose);
     window.addEventListener("storage", handleStorage);
+
+    paintSoundToggle();
 
     Profile.init({
       onEnter(profile) {

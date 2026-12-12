@@ -12,6 +12,7 @@
   </head>
   <body>
     <div class="sky" aria-hidden="true"></div>
+    <canvas id="effects-canvas" class="effects-canvas" aria-hidden="true"></canvas>
 
     <header class="app-header">
       <p class="eyebrow">12 Stufen · 12 Uhr</p>
@@ -28,7 +29,13 @@
       </div>
 
       <div id="game-actions" class="header-actions" hidden>
-        <p id="progress" class="progress" aria-live="polite">0 von 12 Stufen gezündet</p>
+        <p id="progress" class="progress">
+          <span id="progress-count" aria-hidden="true">0 von 12 Stufen gezündet</span>
+          <span id="progress-announce" class="visually-hidden" role="status"></span>
+        </p>
+        <button id="sound-toggle" class="button button--ghost" type="button" aria-pressed="false">
+          Ton einschalten
+        </button>
         <button id="finale-button" class="button button--ghost" type="button" hidden>
           Finale ansehen
         </button>
@@ -186,6 +193,8 @@
     <script src="js/schedule.js"></script>
     <script src="js/api.js"></script>
     <script src="js/state.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/effects.js"></script>
     <script src="js/render.js"></script>
     <script src="js/minigames.js"></script>
     <script src="js/quiz.js"></script>

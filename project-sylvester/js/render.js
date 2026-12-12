@@ -1,8 +1,14 @@
 /* Renders the battery and its stage states. */
 const Render = (() => {
   const battery = document.getElementById("battery");
-  const progress = document.getElementById("progress");
+  const progressCount = document.getElementById("progress-count");
+  const progressAnnounce = document.getElementById("progress-announce");
   const finaleButton = document.getElementById("finale-button");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let animatedCount = null;
+  let lastAnnounced = null;
+  let counterHandle = null;
 
   const STATE_LABELS = {
     locked: { icon: "🔒", text: "verriegelt" },
@@ -78,6 +84,67 @@ const Render = (() => {
     return item;
   }
 
+  function progressLabel(value, total) {
+    return value + " von " + total + " Stufen gezündet";
+  }
+
+  function animateCounter(from, to, total) {
+    if (counterHandle !== null) {
+      window.cancelAnimationFrame(counterHandle);
+      counterHandle = null;
+    }
+    const duration = 300;
+    const start = window.performance.now();
+    function frame(now) {
+      const ratio = Math.min(1, (now - start) / duration);
+      const value = Math.round(from + (to - from) * ratio);
+      progressCount.textContent = progressLabel(value, total);
+      animatedCount = value;
+      if (ratio < 1) {
+        counterHandle = window.requestAnimationFrame(frame);
+      } else {
+        counterHandle = null;
+        animatedCount = to;
+        progressCount.textContent = progressLabel(to, total);
+      }
+    }
+    counterHandle = window.requestAnimationFrame(frame);
+  }
+
+  function paintProgress(solved, total) {
+    if (reducedMotion.matches || animatedCount === null) {
+      progressCount.textContent = progressLabel(solved, total);
+      animatedCount = solved;
+    } else if (animatedCount !== solved) {
+      animateCounter(animatedCount, solved, total);
+    }
+
+    const announce = progressLabel(solved, total);
+    if (lastAnnounced !== announce) {
+      lastAnnounced = announce;
+      progressAnnounce.textContent = announce;
+    }
+  }
+
+  function paintBackground(solved, total) {
+    document.body.dataset.progress = String(solved);
+    document.body.style.setProperty(
+      "--progress-ratio",
+      total > 0 ? String(Math.min(1, solved / total)) : "0"
+    );
+  }
+
+  // The progress mood belongs to the battery; other screens stay neutral.
+  function resetAtmosphere() {
+    if (counterHandle !== null) {
+      window.cancelAnimationFrame(counterHandle);
+      counterHandle = null;
+    }
+    animatedCount = null;
+    lastAnnounced = null;
+    paintBackground(0, 0);
+  }
+
   function renderAll() {
     const stages = GameState.getStages();
     const highestStage = stages.reduce(
@@ -93,8 +160,8 @@ const Render = (() => {
         battery.appendChild(renderStage(stage, stage.stage === highestStage));
       });
 
-    progress.textContent =
-      GameState.solvedCount() + " von " + stages.length + " Stufen gezündet";
+    paintProgress(GameState.solvedCount(), stages.length);
+    paintBackground(GameState.solvedCount(), stages.length);
 
     finaleButton.hidden = !GameState.isComplete() || !Schedule.isPlayable();
 
@@ -110,5 +177,5 @@ const Render = (() => {
     }
   }
 
-  return { renderAll };
+  return { renderAll, resetAtmosphere };
 })();
