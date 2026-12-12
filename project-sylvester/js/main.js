@@ -86,7 +86,10 @@ const App = (() => {
 
     GameState.setMode(nextMode);
     Mode.set(currentProfile.id, nextMode);
-    if (quizDialog.open) Quiz.close();
+    if (quizDialog.open) {
+      Quiz.resetCompletion();
+      Quiz.close();
+    }
     clearSaveError();
     // The switch lives in the header: keep it in view instead of jumping to
     // the newly ready stage at the bottom of a fresh battery.
@@ -241,7 +244,10 @@ const App = (() => {
       const active = profiles.find((profile) => profile.id === readActiveId());
       // An open quiz belongs to the profile that was active when it opened.
       // Close it before switching so answers aren't saved to another profile.
-      if (quizDialog.open) Quiz.close();
+      if (quizDialog.open) {
+        Quiz.resetCompletion();
+        Quiz.close();
+      }
       if (active) {
         enterGame(active);
       } else {

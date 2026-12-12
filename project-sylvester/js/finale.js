@@ -202,7 +202,9 @@ const Finale = (() => {
 
   async function replay() {
     const confirmed = window.confirm(
-      "Nochmal spielen? Alle 12 Stufen werden wieder verriegelt."
+      "Nochmal spielen? Der Fortschritt im Modus „" +
+        Mode.label(GameState.getMode()) +
+        "“ wird zurückgesetzt."
     );
     if (!confirmed) return;
 
