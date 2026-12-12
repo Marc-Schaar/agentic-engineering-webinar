@@ -29,3 +29,4 @@
 - Jede Stufe hat jetzt vier Varianten (zwei Standard, zwei Experte), die pro Durchlauf zufällig gezogen werden — mehr Abwechslung beim Wiederspielen
 - Profilkarten zeigen beide Fortschritte; Reset und „Nochmal spielen" betreffen nur den aktiven Modus
 - Bestehende Profile mit bisherigem Fortschritt erscheinen automatisch im Standard-Modus, ohne Datenverlust
+- Beim Moduswechsel bleibt die Kopfzeile mit Umschalter und Fortschritt im Blick
